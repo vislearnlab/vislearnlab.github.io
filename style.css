@@ -423,11 +423,17 @@ body { background: #fff; }
 .museum-list { padding-left: 1.2em; margin: 8px 0 0; }
 .museum-list li { margin-bottom: .35em; }
 /* participate intro: text, aquarium photo, Instagram post side by side */
-.intro-with-photo { grid-template-columns: minmax(0, 1fr) 200px 200px; max-width: 980px; }
-.intro-with-photo .insta-embed { grid-column: 3; grid-row: 1; width: 340px; zoom: .588; }
+.intro-with-photo { grid-template-columns: minmax(0, 1fr) 225px 159px; gap: 24px; max-width: 860px; }
+.intro-with-photo > img { width: 225px; height: 300px; object-fit: cover; }
+.intro-with-photo .insta-embed { grid-column: 3; grid-row: 1; width: 340px; zoom: .467; }
 @media (max-width: 560px) {
   .intro-with-photo { grid-template-columns: 1fr 1fr; }
   .intro-with-photo .prose { grid-column: 1 / -1; grid-row: 1; }
-  .intro-with-photo > img { grid-column: 1; grid-row: 2; width: 100%; }
+  .intro-with-photo > img { grid-column: 1; grid-row: 2; width: 100%; height: auto; }
   .intro-with-photo .insta-embed { grid-column: 2; grid-row: 2; zoom: .47; }
 }
+/* participate: study photo beside its description (as on Baby Science) */
+.study:has(> img) { grid-template-columns: 180px minmax(0, 1fr); gap: 24px; }
+.study > img { width: 180px; border-radius: 4px; }
+@media (max-width: 560px) { .study:has(> img) { grid-template-columns: 110px minmax(0, 1fr); gap: 14px; } .study > img { width: 110px; } }
+.museum-list { margin-bottom: 8px; } .studies-head + .museum-list { margin-top: 8px; } .study + .studies-head { margin-top: 36px; }
