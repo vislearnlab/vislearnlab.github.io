@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resources · Visual Learning Lab</title>
+  <meta name="description" content="Datasets, code, and how-tos from the Visual Learning Lab: BabyView egocentric video, children's drawings, and texforms.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Visual Learning Lab">
+  <meta property="og:title" content="Resources · Visual Learning Lab">
+  <meta property="og:description" content="Datasets, code, and how-tos from the Visual Learning Lab: BabyView egocentric video, children's drawings, and texforms.">
+  <meta property="og:url" content="https://vislearnlab.github.io/resources.html">
+  <meta property="og:image" content="https://vislearnlab.github.io/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/logo-large.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="join-the-lab.html">Join the lab</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="resources.html" aria-current="page">Resources</a></li>
+        <li><a href="participate.html">Participate</a></li>
+      </ul>
+    </nav>
+    <a class="lab-logo-link" href="index.html"><img src="img/logo-large.png" alt="UCSD Visual Learning Lab, home" width="360" height="360"></a>
+  </div>
+</header>
+<main>
+  <div class="wrap content">
+<header class="page-head">
+  <h1 class="page-title">Resources</h1>
+</header>
+<div class="prose">
+<nav class="jump" aria-label="Sections"><a href="#video">Egocentric video from children</a><span>·</span><a href="#drawings">Children's drawings</a><span>·</span><a href="#texforms">Texform FAQ</a></nav>
+<h2 class="h2" id="video">Egocentric video from children</h2>
+<h3 class="h3" id="babyview">The BabyView Project</h3>
+<p><a href="https://babyview-project.github.io/" target="_blank" rel="noopener">The BabyView Project</a> captures children’s everyday experiences in high-resolution video taken from the infant perspective, and uses these videos to better understand cognitive development. It is the largest open video dataset of children’s everyday experience to date, both in hours and in the diversity of participating families (over 4,000 hours from 99 children as of November 2026), and data collection is ongoing.</p>
+<ul>
+<li><a href="https://babyview-project.github.io/dataset/" target="_blank" rel="noopener">Dataset</a>: what each release contains</li>
+<li><a href="https://babyview-project.github.io/access/" target="_blank" rel="noopener">Access</a>: videos are shared with authorized researchers through Databrary</li>
+<li><a href="https://babyview-project.github.io/data-use/" target="_blank" rel="noopener">Data use and ethics guidelines</a>, including for AI models</li>
+<li><a href="https://babyview-project.github.io/camera/" target="_blank" rel="noopener">The BabyView camera</a>: a GoPro Hero Bones on a lightweight helmet with a custom 3D-printed mount; build guides, CAD files, and protocols are on the <a href="https://osf.io/kwvxu/" target="_blank" rel="noopener">OSF page</a></li>
+<li><a href="https://babyview-project.github.io/publications/" target="_blank" rel="noopener">Publications</a> using BabyView</li>
+</ul>
+<p>If you use the data, please cite the dataset paper: Long, Sparks, Xiang, Stojanov et al. (2025), <i>Cognitive Computational Neuroscience</i> <a class="tag" href="https://doi.org/10.32470/vbbjtb0" target="_blank" rel="noopener">doi</a> <a class="tag" href="https://arxiv.org/abs/2406.10447" target="_blank" rel="noopener">arxiv</a>. The camera design is described in Long et al. (2024), <i>Behavior Research Methods</i> <a class="tag" href="https://doi.org/10.3758/s13428-023-02206-1" target="_blank" rel="noopener">doi</a>.</p>
+<h3 class="h3" id="datasets">Other egocentric video datasets</h3>
+<ul>
+<li>SAYCam: <a href="https://direct.mit.edu/opmi/article/doi/10.1162/opmi_a_00039/97495/SAYCam-A-Large-Longitudinal-Audiovisual-Dataset" target="_blank" rel="noopener">paper</a> and access through <a href="https://nyu.databrary.org/volume/564" target="_blank" rel="noopener">Databrary</a></li>
+<li>Our earlier in-lab dataset, through <a href="https://nyu.databrary.org/volume/101" target="_blank" rel="noopener">Databrary</a></li>
+</ul>
+<h3 class="h3" id="social">Analyzing social information in video</h3>
+<ul>
+<li>First, see the discussion section of <a href="https://doi.org/10.1037/dev0001414" target="_blank" rel="noopener">Long et al. (2022), <i>Developmental Psychology</i></a>; there are some limitations to this method!</li>
+<li>To run these models on your own data, start with the <a href="https://github.com/CMU-Perceptual-Computing-Lab/openpose" target="_blank" rel="noopener">OpenPose</a> repository we used.</li>
+<li><a href="https://github.com/brialorelle/headcam-algo" target="_blank" rel="noopener">This repository</a> has instructions for our pipeline: we applied the algorithm without fine-tuning and then used face and hand keypoints.</li>
+<li>You'll need a server with a GPU to run OpenPose (there may be easier algorithms available; let me know if you find one). Data management is a serious issue, as OpenPose produces one file per frame of each video, with keypoints for every person in every frame.</li>
+</ul>
+<h2 class="h2" id="drawings">Children's drawings</h2>
+<h3 class="h3" id="drawing-data">Datasets</h3>
+<p>Our drawing datasets are available on OSF: the large dataset of children's drawings and recognition data from <a href="https://osf.io/qymjr/" target="_blank" rel="noopener">Long et al. (2024, <i>Nature Communications</i>)</a>, and the drawings from <a href="https://osf.io/dk9xw/" target="_blank" rel="noopener">Long et al. (2023, <i>Developmental Psychology</i>)</a>. Feel free to <a href="mailto:brlong@ucsd.edu">email me</a> with questions.</p>
+<h3 class="h3" id="drawing-analysis">Analyzing drawings</h3>
+<p>If you want to analyze your own digital drawing data:</p>
+<ul>
+<li>For model embeddings<ul>
+<li>I recommend <a href="https://github.com/jina-ai/clip-as-service" target="_blank" rel="noopener">this repository</a> for getting OpenAI's CLIP model embeddings very <a href="https://openai.com/index/clip/" target="_blank" rel="noopener">easily</a></li>
+<li>We used custom PyTorch code, but <a href="https://www.frontiersin.org/articles/10.3389/fninf.2021.679838/full" target="_blank" rel="noopener">THINGSvision</a> is a great resource for getting VGG-19 and other DNN model embeddings</li>
+</ul>
+</li>
+<li>If you want to get stroke annotations, you can browse our <a href="https://github.com/cogtoolslab/kiddraw_annotations_public2022" target="_blank" rel="noopener">codebase</a> but do note that it is not intended for public use.</li>
+</ul>
+<h3 class="h3" id="drawing-collection">Collecting drawings</h3>
+<p>If you're looking to collect your own drawing data:</p>
+<ul>
+<li>Since we initially collected these data, there is now a <a href="https://www.jspsych.org/latest/plugins/sketchpad/" target="_blank" rel="noopener">sketchpad plugin</a> in jsPsych!</li>
+<li>Images/stroke data are typically sent to a server database via an internet connection since they are generated as the user produces the drawing — we used <a href="https://www.mongodb.com/" target="_blank" rel="noopener">MongoDB</a>. If you want to run an offline version of your experiment, you can use <a href="https://pouchdb.com/" target="_blank" rel="noopener">PouchDB</a> which caches data locally and then sends it to a <a href="https://couchdb.apache.org/" target="_blank" rel="noopener">CouchDB</a> database when connected to the internet.</li>
+<li>For use in museums, we embedded our JavaScript experiment in the <a href="https://apps.apple.com/us/app/kiosk-pro-enterprise/id971374351" target="_blank" rel="noopener">Kiosk Pro Enterprise app</a> so that you can implement some controls (e.g., control volume, turn the kiosk on/off at certain times of day).</li>
+</ul>
+<h2 class="h2" id="texforms">Texform FAQ</h2>
+<h3 class="h3" id="texforms-what">What are texforms?</h3>
+
+<p>Texforms are a kind of synthetic stimuli that preserve some mid-level texture and coarse form information from original images, yet are unrecognizable <i>at the basic level</i> (e.g., as a "cup"). I've found them to be a useful class of stimuli for my own work, and hopefully you can too. They're generated through two main steps: (1) iteratively coercing white noise to have the same image statistics as an original image within spatially defined windows (Freeman &amp; Simoncelli, 2011) and then (2) making sure the resulting texforms are not recognizable at the basic level.</p>
+<p>Here's <a href="https://github.com/brialorelle/texformgen" target="_blank" rel="noopener">a link</a> to the original code; below is a schematic of how they were generated. However, Arturo Deza has since led a project generating texforms using a more efficient method with a well-maintained codebase if you are interested in making your own (see <a href="https://github.com/ArturoDeza/Fast-Texforms" target="_blank" rel="noopener">GitHub repository</a>).</p>
+<div class="texgrid">
+ <figure><img src="img/texform-schematic.png" alt="Schematic of texform generation"></figure>
+ <figure><div class="cap">And some resulting examples...</div><img src="img/texform-examples.png" alt="Example texforms"></figure>
+</div>
+<h3 class="h3" id="texforms-features">OK, but what ARE the features preserved in the texforms?</h3>
+
+<p>There's a mathematical answer and an intuitive answer to that question. At a mathematical level, it's basically preserving V1-like responses from a Gabor wavelet model and their correlations across different scales, orientations, and positions -- and it's preserving these features within spatial pooling windows. This extra bit of spatial information is what makes texforms different from the original Portilla &amp; Simoncelli (2000) model and resulting textures (see <a href="https://www.cns.nyu.edu/~lcv/texture/" target="_blank" rel="noopener">here</a> for code and explanation).</p>
+<p>But if you're a psychologist, that's probably not a very satisfying answer. As an intuitive gloss, they seem to preserve both the relevant curvature statistics (how curvy/boxy something looks) as well as basic texture information.</p>
+<p>I've done some work exploring what these features are by examining how changing a texform changes how well you can tell whether it was generated from a picture of an animal vs. an object. </p>
+<p>When texforms are contrast-negated (see Figure) or inverted, people can still derive animacy information from them -- and this is predicted by how "curvy" vs "boxy" people rate these texforms. Accordingly, if you remove all "curvy" information from the images (and only retain horizontal and vertical spatial frequencies), then classification accuracy drops quite a bit for animals. And if you remove ALL of the cross-correlation statistics from the model -- effectively eliminating all of the relevant textural statistics -- you also decrease classification down to chance. For more details, you can read about these data in Experiment 4 of <a href="http://jov.arvojournals.org/article.aspx?articleid=2635293" target="_blank" rel="noopener">this paper</a> or grab these stimuli from its <a href="https://github.com/brialorelle/MidLevelAnimacy" target="_blank" rel="noopener">github repository</a>. Of course, there's still a lot of work to be done here, and a large library of intuitive "mid-level" features we could test.</p>
+<p>Importantly, however, I think of texforms as one way to hack into the large "black box" of mid-level feature space -- they're just a way to try to understand the visual system, rather than an exact copy of mid-level representations. </p>
+<div class="figure5">
+ <img src="img/texform-figure5.png" alt="Figure 5 from Long, Störmer, &amp; Alvarez (2017)">
+ <div><p class="cap">Figure 5 from Long, Störmer, &amp; Alvarez (2017)</p>
+<p class="cap">(Upper panel) Adjusted animate classification accuracy for each of the five modified image sets. Zero reflects chance classification. Error bars reflect standard error of the mean over individual items. (Lower panel) Four example items from each image set.</p></div>
+</div>
+<h3 class="h3" id="texforms-metamers">So are your texforms "metamers" in the periphery?</h3>
+<p>We've never tested this, but I highly doubt it, given that they are generated as isolated objects on blank backgrounds. The original textures generated by this algorithm in Freeman &amp; Simoncelli (2011) are all created from scenes or naturalistic textures -- not isolated objects.</p>
+<h3 class="h3" id="texforms-algorithms">Could I use a different texture synthesis algorithm to make texforms?</h3>
+<p>In principle, as long as the algorithm computes the image statistics over spatial information, yes. In practice, I've found that square pooling windows often don't produce texforms that have spatially coherent "form" information -- but that's subjective and you should feel free to experiment! The code includes a way to use square pooling windows. However, Ruth Rosenholtz has some great, related work that you should definitely check out if you're interested in this topic (see FAQ on her "mongrel" model <a href="https://persci.mit.edu/mongrels/about.html" target="_blank" rel="noopener">here</a>).</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap"><span>Visual Learning Lab · Department of Psychology, UC San Diego · 9500 Gilman Dr., La Jolla, CA 92093</span><span class="foot-links"><a href="mailto:vllcoordinator@ucsd.edu">vllcoordinator@ucsd.edu</a> · <a href="https://www.brialong.com" target="_blank" rel="noopener">Bria Long</a> · <a href="https://github.com/vislearnlab" target="_blank" rel="noopener">GitHub</a></span></div>
+</footer>
+<script src="site.js" defer></script>
+</body>
+</html>
