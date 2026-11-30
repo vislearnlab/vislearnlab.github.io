@@ -396,3 +396,5 @@ body { background: #fff; }
 .area-fig.strip .strip-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .area-fig.strip img { width: 100%; height: auto; border-radius: 3px; }
 @media (max-width: 560px) { .area-fig.strip { max-width: 100%; } }
+/* soft shadow under the header */
+.site-header { position: relative; z-index: 5; border-bottom: 0; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 14px rgba(0,0,0,.07); }
