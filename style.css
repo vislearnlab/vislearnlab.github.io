@@ -335,9 +335,8 @@ body { background: var(--wash); }
 .funding li { margin-bottom: .6em; }
 
 /* ---- polish pass ---- */
-/* header: big logo on the home page only */
-.lab-logo-link img { width: 96px; }
-.home .lab-logo-link img { width: 150px; }
+/* header logo: same size on every page */
+.lab-logo-link img { width: 150px; }
 .nav a { color: #555; }
 .nav a:hover { color: var(--teal); }
 
