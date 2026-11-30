@@ -318,3 +318,9 @@ body { background: var(--wash); }
   .home-grid { grid-template-columns: 1fr; }
     .date { display: block; min-width: 0; }
 }
+
+/* participate intro photo */
+.intro-with-photo { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 32px; align-items: start; max-width: 860px; margin-bottom: 8px; }
+.intro-with-photo > img { grid-column: 2; grid-row: 1; width: 200px; height: auto; border-radius: 4px; }
+.intro-with-photo .prose { grid-column: 1; grid-row: 1; }
+@media (max-width: 560px) { .intro-with-photo { grid-template-columns: minmax(0, 1fr) 110px; gap: 16px; } .intro-with-photo > img { width: 110px; } }
