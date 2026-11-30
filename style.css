@@ -258,8 +258,8 @@ body { background: var(--wash); }
 .band-white { background: #fff; padding-top: 40px; }
 .band .news { margin-top: 0; padding-top: 0; border-top: 0; }
 .coast-band { height: 300px; overflow: hidden; background: linear-gradient(#fff, var(--wash)); }
-.coast-band img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: .45;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent); }
+.coast-band img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; opacity: .45;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 70%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 70%, transparent); }
 .site-footer { background: #fff; }
 @media (max-width: 760px) {
   .site-header .wrap { flex-direction: column-reverse; align-items: flex-start; gap: 10px; }
