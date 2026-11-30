@@ -178,6 +178,7 @@ a.tag:hover { text-decoration: underline; }
 .home-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
 .welcome { margin: 0 0 22px; font-size: 28px; font-weight: 300; line-height: 1.3; letter-spacing: 0.02em; color: #555; }
 .welcome span { color: var(--teal); }
+.welcome .nobr { color: inherit; white-space: nowrap; }
 .home-main p { line-height: 1.75; }
 .home-figs { display: flex; flex-direction: column; gap: 22px; }
 .home-figs figure, .news-fig { margin: 0; }
@@ -191,7 +192,7 @@ a.tag:hover { text-decoration: underline; }
 .spaced li { margin-bottom: .9em; }
 
 .people-group { margin-top: 44px; }
-.person { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; align-items: start; max-width: 860px; margin-top: 26px; }
+.person { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; align-items: start; max-width: none; margin-top: 26px; }
 .person img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: 50% 35%; }
 .person-name { font-size: 17px; font-weight: 700; margin: 0; }
 .person-role { margin: 2px 0 8px; color: var(--muted); font-style: italic; }
@@ -217,11 +218,11 @@ a.tag:hover { text-decoration: underline; }
 .person > div { min-width: 0; overflow-wrap: anywhere; }
 
 /* photo slider */
-.slider { position: relative; max-width: 760px; margin: 0 0 8px; }
-.slides { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 3px; background: #f3f3f3; }
+.slider { position: relative; max-width: none; margin: 0 0 8px; }
+.slides { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 3px; background: #f3f3f3; }
 .slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .8s ease; }
 .slide.is-active { opacity: 1; }
-.slide img { width: 100%; height: 100%; object-fit: contain; }
+.slide img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
 .slider-btn { position: absolute; top: calc(50% - 18px); transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .85); color: var(--ink); font: 300 26px/1 var(--font); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0 0 3px; }
 .slider-btn:hover { background: #fff; color: var(--teal); }
 .slider-btn.prev { left: 12px; }
@@ -232,12 +233,14 @@ a.tag:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
 
 /* participate */
-.join-ways { display: flex; flex-direction: column; gap: 18px; max-width: 760px; margin: 8px 0 44px; }
+.join-ways { display: flex; flex-direction: column; gap: 18px; max-width: 860px; margin: 8px 0 44px; }
 .join-way { padding: 20px 24px; border: 1px solid var(--line); border-radius: 6px; }
 .join-way p { margin-bottom: .6em; }
 .join-way p:last-child { margin-bottom: 0; }
-.join-way.baby { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 20px; align-items: center; }
-.join-way.baby img { width: 76px; height: auto; }
+.join-way.baby, .join-way.kids { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 22px; align-items: center; }
+.join-way.baby img { width: 76px; height: auto; justify-self: center; }
+.join-way.kids img { width: 150px; height: auto; }
+@media (max-width: 560px) { .join-way { padding: 18px; } .join-way.baby, .join-way.kids { grid-template-columns: minmax(0, 1fr); gap: 12px; } .join-way.baby img { justify-self: start; } }
 .join-links span { color: #bbb; margin: 0 8px; }
 .join-links a { white-space: nowrap; }
 .studies-head { margin-top: 8px; }
@@ -265,3 +268,15 @@ body { background: var(--wash); }
   .band { padding: 32px 0 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .wave-band video { display: none; } }
+
+/* research figures */
+.area-fig { margin: 18px 0 14px; max-width: 760px; }
+.area-fig img { width: 100%; height: auto; border-radius: 3px; background: #fff; }
+.area-fig.narrow { max-width: 300px; }
+.area-fig figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.explore { font-size: 14px; color: var(--muted); }
+.explore span { color: #bbb; margin: 0 8px; }
+.explore a { white-space: nowrap; }
+
+/* long link rows wrap on phones */
+@media (max-width: 560px) { .join-links a, .explore a { white-space: normal; } }
