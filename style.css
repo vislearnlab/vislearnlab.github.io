@@ -362,3 +362,7 @@ body { background: #fff; }
   .lab-logo-link { order: 2; margin-left: auto; }
   .page-title { font-size: 28px; }
 }
+
+/* lab members linked from citations to the People page */
+.pub a.who { color: inherit; text-decoration: underline; text-decoration-color: rgba(35, 137, 166, .45); text-underline-offset: 2px; }
+.pub a.who:hover { color: var(--teal); text-decoration-color: currentColor; }
