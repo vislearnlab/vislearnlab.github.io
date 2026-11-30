@@ -367,17 +367,35 @@ body { background: #fff; }
 .pub a.who { color: inherit; text-decoration: underline; text-decoration-color: rgba(35, 137, 166, .45); text-underline-offset: 2px; }
 .pub a.who:hover { color: var(--teal); text-decoration-color: currentColor; }
 
-/* wave lines from the logo, reused as small accents */
-:root {
-  --waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20'%3E%3Cg fill='none' stroke='%232389a6' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0 5 Q15 1 30 5 T60 5 T90 5 T120 5'/%3E%3Cpath d='M0 10 Q15 6 30 10 T60 10 T90 10 T120 10'/%3E%3Cpath d='M0 15 Q15 11 30 15 T60 15 T90 15 T120 15'/%3E%3C/g%3E%3C/svg%3E");
-}
+/* wave accents, drawn in the spirit of the logo's waves and bubbles */
 .page-head { flex-direction: column; align-items: flex-start; justify-content: center; }
 .page-head::after {
-  content: ""; display: block; width: 90px; height: 15px; margin-top: 14px;
-  background: var(--waves) left center / 90px 15px no-repeat; opacity: .55;
+  content: ""; display: block; width: 140px; height: 35px; margin-top: 8px;
+  background: url("img/wave-mark.svg") left center / contain no-repeat; opacity: .7;
 }
 .site-footer { border-top: 0; position: relative; }
 .site-footer::before {
-  content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 15px;
-  background: var(--waves) 0 0 / 90px 15px repeat-x; opacity: .22;
+  content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 24px;
+  background: url("img/wave-line.svg") center / 100% 100% no-repeat; opacity: .35;
+}
+
+/* home: recent-work carousel of paper figures */
+.home-grid.single { grid-template-columns: minmax(0, 720px); }
+.recent-work { margin-top: 36px; }
+.slide { pointer-events: none; }
+.slide.is-active { pointer-events: auto; }
+.pub-slider .slides { aspect-ratio: auto; height: 470px; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+.pub-slider .slide { display: flex; flex-direction: column; padding: 22px 70px 16px; }
+.pub-slider .slide a.fig { flex: 1; min-height: 0; display: block; }
+.pub-slider .slide img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.pub-slider figcaption { margin: 14px auto 0; max-width: 640px; text-align: center; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.pub-slider figcaption a { color: var(--ink); text-decoration: none; }
+.pub-slider figcaption a:hover { color: var(--teal); text-decoration: underline; }
+.pub-slider figcaption span { display: block; margin-top: 2px; }
+.pub-slider .slider-btn { top: 45%; border: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .pub-slider .slides { height: 400px; }
+  .pub-slider .slide { padding: 14px 46px 12px; }
+  .pub-slider .slider-btn { width: 32px; height: 32px; }
+  .pub-slider .slider-btn.prev { left: 6px; } .pub-slider .slider-btn.next { right: 6px; }
 }
