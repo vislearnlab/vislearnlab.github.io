@@ -31,10 +31,16 @@
 <header class="page-head">
   <h1 class="page-title">People</h1>
 </header>
-<div class="group-photos">
-  <figure><img src="img/group-2.jpg" alt="Visual Learning Lab members on a lawn at UC San Diego" width="1400" height="1050"></figure>
-  <figure><img src="img/group-1.jpg" alt="Visual Learning Lab members at the beach" width="1400" height="1050"></figure>
+<div class="slider" aria-roledescription="carousel" aria-label="Lab photos">
+  <div class="slides">
+    <figure class="slide is-active"><img src="img/group-2.jpg" alt="Visual Learning Lab members on a lawn at UC San Diego" width="1400" height="1050"></figure>
+    <figure class="slide"><img src="img/group-1.jpg" alt="Visual Learning Lab members at the beach" width="1400" height="1050"></figure>
+  </div>
+  <button class="slider-btn prev" type="button" aria-label="Previous photo">&#8249;</button>
+  <button class="slider-btn next" type="button" aria-label="Next photo">&#8250;</button>
+  <div class="slider-dots"></div>
 </div>
+<script src="slider.js" defer></script>
 <h2 class="h2 people-group">Lab director</h2>
 <article class="person" id="bria-long">
   <img src="img/people/bria-long.jpg" alt="Bria Long" width="396" height="406" loading="lazy">
