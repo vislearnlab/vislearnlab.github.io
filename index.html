@@ -13,7 +13,6 @@
 <body class="home">
 <header class="site-header">
   <div class="wrap">
-    <a class="lab-brand" href="index.html"><img src="img/logo.png" alt="" width="256" height="256"><span>Visual Learning Lab</span></a>
     <nav aria-label="Main">
       <ul class="nav">
         <li><a href="index.html" aria-current="page">Home</a></li>
@@ -24,10 +23,12 @@
         <li><a href="participate.html">Participate</a></li>
       </ul>
     </nav>
+    <a class="lab-logo-link" href="index.html"><img src="img/logo-large.png" alt="UCSD Visual Learning Lab, home" width="360" height="360"></a>
   </div>
 </header>
-<main>
-  <div class="wrap content">
+<main class="home-main-area">
+<section class="band band-white">
+  <div class="wrap">
 <div class="home-grid">
 <div class="home-main">
 <h1 class="welcome">Welcome to the <span>Visual Learning Lab</span> at UC San Diego.</h1>
@@ -39,6 +40,13 @@
   <figure><img src="img/babyview-camera.jpg" alt="Schematic of the BabyView head-mounted camera and its field of view" width="1200" height="670"><figcaption>The BabyView camera and its field of view (Figure 1, Long et al., 2024, <i>Behavior Research Methods</i>).</figcaption></figure>
 </div>
 </div>
+  </div>
+</section>
+<div class="wave-band" aria-hidden="true">
+  <video autoplay muted loop playsinline preload="metadata" poster="img/waves-poster.jpg"><source src="video/waves.mp4" type="video/mp4"></video>
+</div>
+<section class="band">
+  <div class="wrap">
 <div class="news">
 <div>
 <h2 class="h2">Upcoming talks</h2>
@@ -62,6 +70,7 @@
 </div>
 </div>
   </div>
+</section>
 </main>
 <footer class="site-footer">
   <div class="wrap">Visual Learning Lab · Department of Psychology, UC San Diego · 9500 Gilman Dr., La Jolla, CA 92093</div>

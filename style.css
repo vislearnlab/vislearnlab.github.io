@@ -242,3 +242,26 @@ a.tag:hover { text-decoration: underline; }
 .join-links a { white-space: nowrap; }
 .studies-head { margin-top: 8px; }
 .news .news-next { margin-top: 28px; }
+
+/* header and home, matched to the old Wix landing page */
+:root { --wash: #f2faf9; }
+body { background: var(--wash); }
+.site-header { background: #fff; }
+.site-header .wrap { align-items: center; padding-top: 14px; padding-bottom: 14px; }
+.lab-logo-link { flex: none; line-height: 0; }
+.lab-logo-link img { width: 150px; height: auto; }
+.lab-logo-link:hover { text-decoration: none; }
+.nav a { font-size: 15px; }
+.band { padding: 48px 0 64px; }
+.band-white { background: #fff; padding-top: 40px; }
+.band .news { margin-top: 0; padding-top: 0; border-top: 0; }
+.wave-band { height: 460px; overflow: hidden; background: #2a6f7a url("img/waves-poster.jpg") center / cover no-repeat; }
+.wave-band video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.site-footer { background: #fff; }
+@media (max-width: 760px) {
+  .site-header .wrap { flex-direction: column-reverse; align-items: flex-start; gap: 10px; }
+  .lab-logo-link img { width: 96px; }
+  .wave-band { height: 220px; }
+  .band { padding: 32px 0 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .wave-band video { display: none; } }
