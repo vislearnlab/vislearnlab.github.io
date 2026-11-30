@@ -422,4 +422,12 @@ body { background: #fff; }
 }
 .museum-list { padding-left: 1.2em; margin: 8px 0 0; }
 .museum-list li { margin-bottom: .35em; }
-.insta-embed { max-width: 400px; margin: 8px 0 12px; }
+/* participate intro: text, aquarium photo, Instagram post side by side */
+.intro-with-photo { grid-template-columns: minmax(0, 1fr) 200px 200px; max-width: 980px; }
+.intro-with-photo .insta-embed { grid-column: 3; grid-row: 1; width: 340px; zoom: .588; }
+@media (max-width: 560px) {
+  .intro-with-photo { grid-template-columns: 1fr 1fr; }
+  .intro-with-photo .prose { grid-column: 1 / -1; grid-row: 1; }
+  .intro-with-photo > img { grid-column: 1; grid-row: 2; width: 100%; }
+  .intro-with-photo .insta-embed { grid-column: 2; grid-row: 2; zoom: .47; }
+}
