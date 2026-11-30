@@ -230,3 +230,14 @@ a.tag:hover { text-decoration: underline; }
 .slider-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: #ccc; cursor: pointer; }
 .slider-dots button[aria-current="true"] { background: var(--teal); }
 @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+
+/* participate */
+.join-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 860px; margin: 8px 0 44px; }
+.join-way { padding: 22px 24px; border: 1px solid var(--line); border-radius: 6px; }
+.join-way p { margin-bottom: .6em; }
+.join-way.baby { display: flex; gap: 18px; align-items: flex-start; }
+.join-way.baby img { width: 72px; flex: none; }
+.join-links span { color: #bbb; margin: 0 8px; }
+.join-links a { white-space: nowrap; }
+.studies-head { margin-top: 8px; }
+@media (max-width: 760px) { .join-ways { grid-template-columns: 1fr; } }
