@@ -280,3 +280,63 @@ body { background: var(--wash); }
 
 /* long link rows wrap on phones */
 @media (max-width: 560px) { .join-links a, .explore a { white-space: normal; } }
+
+/* ---- computational look: dot cloud, graph-paper hero, fades ---- */
+:root { --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+
+.hero { position: relative; overflow: hidden; background-color: #fff;
+  background-image: radial-gradient(circle, #dbe9ec 1px, transparent 1.2px); background-size: 22px 22px;
+  border-bottom: 1px solid var(--line); }
+.hero .cloud { position: absolute; top: 0; right: 0; width: 62%; height: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 35%); mask-image: linear-gradient(to right, transparent, #000 35%); }
+.hero .wrap { position: relative; min-height: 300px; display: flex; align-items: center; }
+.hero .welcome { margin: 0; font-size: 40px; line-height: 1.25; color: #4a4a4a; text-shadow: 0 0 18px #fff, 0 0 6px #fff; }
+.intro-band { padding-top: 44px; }
+.home-grid { grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; }
+
+.fade-stack { position: relative; }
+.fade-stack figure { margin: 0; position: absolute; inset: 0 0 auto 0; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+.fade-stack figure:first-child { position: relative; }
+.fade-stack figure.is-active { opacity: 1; pointer-events: auto; }
+.fade-frame { aspect-ratio: 4 / 3; background: #fff; border: 1px solid var(--line); border-radius: 4px; display: flex; align-items: center; justify-content: center; padding: 14px; }
+.fade-frame img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+.fade-stack figcaption { font-size: 12.5px; line-height: 1.45; color: var(--muted); margin-top: 8px; min-height: 3em; }
+.fade-dots { display: flex; gap: 8px; margin-top: 6px; }
+.fade-dots button { width: 18px; height: 3px; padding: 0; border: 0; border-radius: 2px; background: #d5dcdd; cursor: pointer; transition: background .3s, width .3s; }
+.fade-dots button[aria-current="true"] { background: var(--teal); width: 30px; }
+
+.page-head { position: relative; min-height: 64px; display: flex; align-items: center; }
+.page-head .page-title { position: relative; }
+.cloud-strip { position: absolute; top: -26px; right: 0; width: 46%; height: 110px; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%); mask-image: linear-gradient(to right, transparent, #000 45%); }
+
+.date { display: inline-block; min-width: 9.5em; font-family: var(--mono); font-size: 12.5px; color: var(--teal); letter-spacing: -.01em; }
+.news-list.upcoming { list-style: none; padding-left: 0; }
+.news-list.upcoming li { padding: 6px 0; border-bottom: 1px dashed #d3e3e6; margin: 0; }
+.study-age, .area-fig figcaption, .fade-stack figcaption { font-feature-settings: "lnum"; }
+.study-age { font-family: var(--mono); font-style: normal; font-size: 12.5px; color: var(--teal); }
+
+.study { grid-template-columns: minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 22px 24px; margin-top: 16px; }
+.study:first-of-type { margin-top: 12px; }
+.join-way { background: #fff; }
+.area-fig img { box-shadow: 0 1px 0 var(--line); }
+
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+.area-fig.reveal img { filter: saturate(.2); transition: filter 1.4s ease .2s; }
+.area-fig.reveal.is-in img { filter: none; }
+
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+.foot-links a { color: var(--muted); }
+.foot-links a:hover { color: var(--teal); }
+
+@media (max-width: 760px) {
+  .hero .wrap { min-height: 220px; }
+  .hero .welcome { font-size: 30px; }
+  .hero .cloud { width: 100%; opacity: .45; -webkit-mask-image: none; mask-image: none; }
+  .home-grid { grid-template-columns: 1fr; }
+  .fade-stack { max-width: 420px; }
+  .cloud-strip { width: 70%; opacity: .6; }
+  .date { display: block; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .fade-stack figure { transition: none; } }
