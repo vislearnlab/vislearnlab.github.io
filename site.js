@@ -1,4 +1,4 @@
-// Visual Learning Lab: dot cloud, scroll fade-ins, and the home figure cross-fade.
+// Visual Learning Lab: dot cloud and scroll fade-ins.
 (function () {
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -87,12 +87,17 @@
 
   /* ---- fade in figures, photos and sections as they scroll into view ---- */
   if (!still && 'IntersectionObserver' in window) {
-    var targets = document.querySelectorAll('.area-fig, .person, .study, .join-way, .news-list li, .pub, .slider, .fade-stack');
+    var targets = document.querySelectorAll('.area-fig, .person, .study, .join-way, .news-list li, .pub, .slider');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
       });
     }, { rootMargin: '0px 0px -40px 0px' });
+    // home figures fade in on load
+    document.querySelectorAll('.home-figs figure').forEach(function (el) {
+      el.classList.add('reveal');
+      setTimeout(function () { el.classList.add('is-in'); }, 60);
+    });
     targets.forEach(function (el) {
       if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen: no fade
       el.classList.add('reveal');
@@ -100,24 +105,4 @@
     });
   }
 
-  /* ---- home: cross-fading research figures ---- */
-  var stack = document.querySelector('.fade-stack');
-  if (stack) {
-    var figs = stack.querySelectorAll('figure'), dots = stack.querySelector('.fade-dots'), i = 0, timer;
-    figs.forEach(function (_, n) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('aria-label', 'Show figure ' + (n + 1));
-      b.addEventListener('click', function () { show(n); restart(); });
-      dots.appendChild(b);
-    });
-    function show(n) {
-      i = (n + figs.length) % figs.length;
-      figs.forEach(function (f, m) { f.classList.toggle('is-active', m === i); });
-      dots.querySelectorAll('button').forEach(function (d, m) { d.setAttribute('aria-current', m === i ? 'true' : 'false'); });
-    }
-    function restart() { if (still) return; clearInterval(timer); timer = setInterval(function () { show(i + 1); }, 5500); }
-    stack.addEventListener('mouseenter', function () { clearInterval(timer); });
-    stack.addEventListener('mouseleave', restart);
-    show(0); restart();
-  }
 })();
