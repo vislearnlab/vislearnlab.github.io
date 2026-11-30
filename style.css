@@ -422,3 +422,4 @@ body { background: #fff; }
 }
 .museum-list { padding-left: 1.2em; margin: 8px 0 0; }
 .museum-list li { margin-bottom: .35em; }
+.insta-embed { max-width: 400px; margin: 8px 0 12px; }
