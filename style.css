@@ -420,3 +420,5 @@ body { background: #fff; }
 @media (max-width: 760px) {
   .nav { display: grid; grid-template-columns: repeat(3, max-content); gap: 4px 16px; }
 }
+.museum-list { padding-left: 1.2em; margin: 8px 0 0; }
+.museum-list li { margin-bottom: .35em; }
