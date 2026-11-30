@@ -4,7 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research · Visual Learning Lab</title>
-  <meta name="description" content="The Visual Learning Lab at UC San Diego studies how children learn to derive meaning from what they see.">
+  <meta name="description" content="How children learn visual concepts: their everyday learning environments, the mechanisms of learning, and how their representations change.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Visual Learning Lab">
+  <meta property="og:title" content="Research · Visual Learning Lab">
+  <meta property="og:description" content="How children learn visual concepts: their everyday learning environments, the mechanisms of learning, and how their representations change.">
+  <meta property="og:url" content="https://vislearnlab.github.io/research.html">
+  <meta property="og:image" content="https://vislearnlab.github.io/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
@@ -32,10 +41,11 @@
 <header class="page-head">
   <h1 class="page-title">Research</h1>
 </header>
+<p class="jump"><a href="#environment">Learning environment</a><span>·</span><a href="#mechanisms">Learning mechanisms</a><span>·</span><a href="#representations">Representations</a></p>
 <div class="prose">
 <p>The lab focuses on understanding how we learn to derive meaning from what we see. This work sits at the intersection between vision science, developmental psychology, and machine learning. The lab primarily focuses on behavioral studies with infants and children and uses computational models both as tools for analyzing large, naturalistic datasets and as testbeds for modeling early learning.</p>
 <p>Our overarching goal is to create a grounded theory of visual concept learning—one that incorporates realistic estimates of what infants see, formalizes visual recognition and learning mechanisms, and makes concrete predictions of how visual concepts evolve throughout early development and into adulthood. To do so, our work focuses on three main research areas:</p>
-<h2 class="h2">Learning environment</h2>
+<h2 class="h2" id="environment">Learning environment</h2>
 <p>What are the regularities in children’s everyday learning environment? And what are the consequences of these regularities for models and theories of visual concept learning? This line of work quantifies what's in view for infants and young children using video data from head-mounted cameras (see <a href="https://doi.org/10.3758/s13428-023-02206-1" target="_blank" rel="noopener">Long et al., 2024, <i>Behavior Research Methods</i></a>) and develops parent surveys that can capture variability in what young children experience. Our lab is part of the analysis team for the <a href="https://babyview-project.github.io/" target="_blank" rel="noopener">BabyView Project</a> and has several ongoing lines of work describing this dataset.</p>
 <figure class="area-fig"><img src="img/research-environment.jpg" alt="A map of thousands of BabyView video clips, colored by activity, with example descriptions such as playing, eating, reading, and watching TV" width="1600" height="1120" loading="lazy"><figcaption>Clips from the BabyView dataset arranged by what children are doing, using descriptions from a video-language model (eating, playing, reading, watching TV, and more).</figcaption></figure>
 <figure class="area-fig"><img src="img/research-babyview-kids.jpg" alt="Two toddlers wearing orange helmets fitted with small head-mounted cameras" width="900" height="580" loading="lazy"><figcaption>Toddlers wearing BabyView head-mounted cameras, which record what children see and hear in their everyday lives.</figcaption></figure>
@@ -50,7 +60,7 @@
 <p class="pub">Sparks, R. Z., <b class="me">Long, B.</b>, Keene, G. E., Perez, M. J., Tan, A. W. M., Marchman, V. A., &amp; Frank, M. C. (2024). Characterizing contextual variation in children’s preschool language environment using naturalistic egocentric videos. <i>Proceedings of the Annual Meeting of the Cognitive Science Society (Vol. 46).</i> <a class="tag" href="https://escholarship.org/uc/item/94j9m5v1" target="_blank" rel="noopener">pdf</a></p>
 <p class="pub"><b class="me">Long, B.</b>, Goodin, S., Kachergis, G., Marchman, V., Radwan, S., Sparks, R., Xiang, V., Zhuang, C., Hsu, O., Newman, B., Yamins, D. L. K., &amp; Frank, M. C. (2024). The BabyView camera: Designing a new head-mounted camera to capture children’s early social and visual environments. <i>Behavior Research Methods, 56(4), 3523–3534.</i> <a class="tag" href="https://doi.org/10.3758/s13428-023-02206-1" target="_blank" rel="noopener">doi</a> <a class="tag" href="https://psyarxiv.com/238jk/" target="_blank" rel="noopener">pdf</a> <a class="tag" href="https://osf.io/kwvxu/" target="_blank" rel="noopener">repository</a></p>
 </div>
-<h2 class="h2">Learning mechanisms</h2>
+<h2 class="h2" id="mechanisms">Learning mechanisms</h2>
 <p>What mechanisms help children build robust and generalizable visual concepts? How do children seek out the relevant information for learning? What kinds of models can learn as children do—from the same kinds of everyday learning environments rather than large, curated datasets of photographs? How can we construct models that better approximate the actual learning process of young children?</p>
 <figure class="area-fig"><img src="img/research-babyview-frames.jpg" alt="Three frames from a toddler's head-mounted camera: reaching for books on a shelf, playing with a dinosaur puzzle on the floor, and looking at a picture book" width="1545" height="900" loading="lazy"><figcaption>What a toddler's head-mounted camera sees: the everyday input we use to train and test models of how children learn.</figcaption></figure>
 <p class="label">Selected papers</p>
@@ -59,7 +69,7 @@
 <p class="pub">Frank, M. C., Tan, A. W. M., Aw, K. L., Sparks, R. Z., Moreno, V., Keene-Lee, G., Ryan, M. R., Sepuri, T.†, Yang, J.†, Marchman, V. A., Yamins, D. L. K., &amp; <b class="me">Long, B.</b> (2026). Scaling cross-situational word learning on children’s naturalistic experiences. <i>arXiv.</i> <a class="tag" href="https://arxiv.org/abs/2610.31842" target="_blank" rel="noopener">arxiv</a></p>
 <p class="pub">Tan, A. W. M., Aw, K. L., Sepuri, T.†, Sparks, R. Z., Yang, J.†, Marchman, V. A., <b class="me">Long, B.</b>, &amp; Frank, M. C. (2026). Predicting children’s early word learning using egocentric videos of their learning environments. <i>Proceedings of the Annual Meeting of the Cognitive Science Society (Vol. 48).</i> <a class="tag" href="https://escholarship.org/uc/item/2wx0k5zm" target="_blank" rel="noopener">pdf</a></p>
 </div>
-<h2 class="h2">Representations</h2>
+<h2 class="h2" id="representations">Representations</h2>
 <p>How do children's visual concepts change throughout childhood? What are the major factors that influence how children represent visual information? How can we best measure graded changes in children's representations of everyday visual concepts?</p>
 <figure class="area-fig"><img src="img/research-representations.jpg" alt="Children's drawings of airplane, bike, bird, car, cat, chair, cup, hat, house, rabbit, tree, and watch from San Jose, Beijing, Delhi, and Kisumu, with each word in English, Mandarin, Hindi, and Swahili" width="1600" height="705" loading="lazy"><figcaption>Drawings of the same twelve categories by children in San Jose, Beijing, Delhi, and Kisumu (Du et al., 2026).</figcaption></figure>
 <figure class="area-fig"><img src="img/research-drawing-explorer.jpg" alt="Screenshot of the drawing explorer: thousands of drawings plotted as points, with one example drawing shown for each category" width="1480" height="1000" loading="lazy"><figcaption>The drawing explorer: 37,770 children's drawings from 48 categories, arranged by CLIP embedding, with one example drawing per category.</figcaption></figure>
@@ -79,7 +89,7 @@
   </div>
 </main>
 <footer class="site-footer">
-  <div class="wrap"><span>Visual Learning Lab · Department of Psychology, UC San Diego · 9500 Gilman Dr., La Jolla, CA 92093</span><span class="foot-links"><a href="https://www.brialong.com" target="_blank" rel="noopener">Bria Long</a> · <a href="https://github.com/vislearnlab" target="_blank" rel="noopener">GitHub</a></span></div>
+  <div class="wrap"><span>Visual Learning Lab · Department of Psychology, UC San Diego · 9500 Gilman Dr., La Jolla, CA 92093</span><span class="foot-links"><a href="mailto:vllcoordinator@ucsd.edu">vllcoordinator@ucsd.edu</a> · <a href="https://www.brialong.com" target="_blank" rel="noopener">Bria Long</a> · <a href="https://github.com/vislearnlab" target="_blank" rel="noopener">GitHub</a></span></div>
 </footer>
 <script src="site.js" defer></script>
 </body>

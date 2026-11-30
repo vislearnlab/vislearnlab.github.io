@@ -280,7 +280,7 @@ body { background: var(--wash); }
 .explore a { white-space: nowrap; }
 
 /* long link rows wrap on phones */
-@media (max-width: 560px) { .join-links a, .explore a { white-space: normal; } }
+@media (max-width: 560px) { .join-links a, .explore a, .jump a { white-space: normal; } .jump span { margin: 0 6px; } }
 
 /* ---- mono dates, cards, fades ---- */
 :root { --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
@@ -324,3 +324,7 @@ body { background: var(--wash); }
 .intro-with-photo > img { grid-column: 2; grid-row: 1; width: 200px; height: auto; border-radius: 4px; }
 .intro-with-photo .prose { grid-column: 1; grid-row: 1; }
 @media (max-width: 560px) { .intro-with-photo { grid-template-columns: minmax(0, 1fr) 110px; gap: 16px; } .intro-with-photo > img { width: 110px; } }
+
+/* alumni */
+.alumni { margin: 0; padding-left: 1.2em; }
+.alumni li { margin-bottom: .4em; }
