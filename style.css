@@ -398,3 +398,25 @@ body { background: #fff; }
 @media (max-width: 560px) { .area-fig.strip { max-width: 100%; } }
 /* soft shadow under the header */
 .site-header { position: relative; z-index: 5; border-bottom: 0; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 14px rgba(0,0,0,.07); }
+
+/* ---- aesthetic pass 2 ---- */
+/* carousel: arrows on the same row as the dots */
+.pub-slider .slider-btn { bottom: 0; }
+/* upcoming talks: wrapped lines stay aligned under the talk name */
+@media (min-width: 761px) {
+  .news-list.upcoming li { padding-left: 124px; text-indent: -124px; }
+  .news-list.upcoming .date { text-indent: 0; min-width: 124px; }
+}
+/* research: helmet photo and bookshelf stills side by side, same height */
+.fig-row { display: flex; gap: 16px; align-items: flex-start; max-width: 760px; margin: 18px 0 14px; }
+.fig-row .area-fig { margin: 0; max-width: none; }
+.fig-row .area-fig.half { flex: 1.55 1 0; }
+.fig-row .area-fig.strip { flex: 1.69 1 0; }
+.prose.wide { max-width: 800px; }
+@media (max-width: 560px) { .fig-row { flex-direction: column; } .fig-row .area-fig { flex: none; width: 100%; } }
+/* participate: space between the intro photo and the first card */
+.intro-with-photo { margin-bottom: 24px; }
+/* phone header: menu in tidy columns */
+@media (max-width: 760px) {
+  .nav { display: grid; grid-template-columns: repeat(3, max-content); gap: 4px 16px; }
+}
