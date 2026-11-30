@@ -282,17 +282,9 @@ body { background: var(--wash); }
 /* long link rows wrap on phones */
 @media (max-width: 560px) { .join-links a, .explore a { white-space: normal; } }
 
-/* ---- computational look: dot cloud, graph-paper hero, fades ---- */
+/* ---- mono dates, cards, fades ---- */
 :root { --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
 
-.hero { position: relative; overflow: hidden; background-color: #fff;
-  background-image: radial-gradient(circle, #dbe9ec 1px, transparent 1.2px); background-size: 22px 22px;
-  border-bottom: 1px solid var(--line); }
-.hero .cloud { position: absolute; top: 0; right: 0; width: 62%; height: 100%;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 35%); mask-image: linear-gradient(to right, transparent, #000 35%); }
-.hero .wrap { position: relative; min-height: 300px; display: flex; align-items: center; }
-.hero .welcome { margin: 0; font-size: 40px; line-height: 1.25; color: #4a4a4a; text-shadow: 0 0 18px #fff, 0 0 6px #fff; }
-.intro-band { padding-top: 44px; }
 .home-grid { grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; }
 
 .home-figs { gap: 26px; }
@@ -323,9 +315,6 @@ body { background: var(--wash); }
 .foot-links a:hover { color: var(--teal); }
 
 @media (max-width: 760px) {
-  .hero .wrap { min-height: 220px; }
-  .hero .welcome { font-size: 30px; }
-  .hero .cloud { width: 100%; opacity: .45; -webkit-mask-image: none; mask-image: none; }
   .home-grid { grid-template-columns: 1fr; }
     .date { display: block; min-width: 0; }
 }
