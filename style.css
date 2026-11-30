@@ -366,3 +366,18 @@ body { background: #fff; }
 /* lab members linked from citations to the People page */
 .pub a.who { color: inherit; text-decoration: underline; text-decoration-color: rgba(35, 137, 166, .45); text-underline-offset: 2px; }
 .pub a.who:hover { color: var(--teal); text-decoration-color: currentColor; }
+
+/* wave lines from the logo, reused as small accents */
+:root {
+  --waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20'%3E%3Cg fill='none' stroke='%232389a6' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0 5 Q15 1 30 5 T60 5 T90 5 T120 5'/%3E%3Cpath d='M0 10 Q15 6 30 10 T60 10 T90 10 T120 10'/%3E%3Cpath d='M0 15 Q15 11 30 15 T60 15 T90 15 T120 15'/%3E%3C/g%3E%3C/svg%3E");
+}
+.page-head { flex-direction: column; align-items: flex-start; justify-content: center; }
+.page-head::after {
+  content: ""; display: block; width: 90px; height: 15px; margin-top: 14px;
+  background: var(--waves) left center / 90px 15px no-repeat; opacity: .55;
+}
+.site-footer { border-top: 0; position: relative; }
+.site-footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 15px;
+  background: var(--waves) 0 0 / 90px 15px repeat-x; opacity: .22;
+}
