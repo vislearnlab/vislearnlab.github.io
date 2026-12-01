@@ -557,29 +557,24 @@ body { font-size: 16px; }
 .person-card img { width: 130px; height: 130px; margin: 0 auto 10px; }
 .person-card .person-name { font-size: 16px; }
 .person-card .person-role { margin: 2px 0 6px; font-size: 14.5px; }
-.person-card details { text-align: left; }
-.person-card summary { cursor: pointer; text-align: center; color: var(--teal); font-size: 14.5px; list-style: none; }
-.person-card summary::-webkit-details-marker { display: none; }
-.person-card summary::after { content: " +"; }
-.person-card details[open] summary::after { content: " –"; }
-.person-card details p { font-size: 14.5px; margin: 8px 0 0; }
-.person-card:has(details[open]) { grid-column: 1 / -1; display: grid; grid-template-columns: 130px minmax(0, 1fr); column-gap: 24px; text-align: left; }
-.person-card:has(details[open]) img { grid-row: 1 / span 3; margin: 0; }
-.person-card:has(details[open]) summary { text-align: left; }
-.person-card:has(details[open]) { align-content: start; }
-.person-card:has(details[open]) .person-name { margin-top: 4px; }
+.person-card .person-bio { display: none; text-align: left; }
+.show-bios .person-card .person-bio { display: block; }
+.person-card .person-bio p { font-size: 14.5px; margin: 8px 0 0; }
+.show-bios .person-card { grid-column: 1 / -1; display: grid; grid-template-columns: 130px minmax(0, 1fr); column-gap: 24px; text-align: left; }
+.show-bios .person-card img { grid-row: 1 / span 3; margin: 0; }
+.show-bios .person-card { align-content: start; }
+.show-bios .person-card .person-name { margin-top: 4px; }
 @media (max-width: 560px) {
   .person-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
   .person-card img { width: 110px; height: 110px; }
-  .person-card:has(details[open]) { display: block; text-align: center; }
-  .person-card:has(details[open]) img { margin: 0 auto 10px; }
-  .person-card:has(details[open]) summary { text-align: center; }
+  .show-bios .person-card { display: block; text-align: center; }
+  .show-bios .person-card img { margin: 0 auto 10px; }
 }
-.person-card:has(details[open]) { grid-template-rows: auto auto 1fr; }
-.person-card:has(details[open]) .person-name { grid-row: 1; grid-column: 2; }
-.person-card:has(details[open]) .person-role { grid-row: 2; grid-column: 2; }
-.person-card:has(details[open]) details { grid-row: 3; grid-column: 2; }
-.person-card:has(details[open]) { row-gap: 0; }
+.show-bios .person-card { grid-template-rows: auto auto 1fr; }
+.show-bios .person-card .person-name { grid-row: 1; grid-column: 2; }
+.show-bios .person-card .person-role { grid-row: 2; grid-column: 2; }
+.show-bios .person-card .person-bio { grid-row: 3; grid-column: 2; }
+.show-bios .person-card { row-gap: 0; }
 
 /* research: one consistent size for single figures (tall ones no longer dominate); explorer screenshot as a small thumbnail */
 .research-page .area-fig:not(.half):not(.strip):not(.side) img { width: auto; max-width: 100%; max-height: 400px; margin: 0 auto; }
@@ -601,3 +596,9 @@ body { font-size: 16px; }
   .site-header:not(.is-compact) nav { flex: 1 1 auto; min-width: 0; }
   .site-header:not(.is-compact) .nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 }
+
+/* people: one button shows or hides all undergraduate bios */
+.bios-toggle { font: inherit; font-size: 14.5px; color: var(--teal); background: #fff; border: 1px solid #bcdbe4; border-radius: 999px; padding: 3px 14px; margin: 2px 0 0; cursor: pointer; }
+.bios-toggle:hover { border-color: var(--teal); color: var(--teal-dark); }
+.bios-toggle::after { content: " +"; }
+.bios-toggle[aria-expanded="true"]::after { content: " –"; }
