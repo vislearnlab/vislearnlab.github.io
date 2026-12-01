@@ -481,18 +481,15 @@ body { background: #fff; }
 .study + .join-ways { margin-top: 36px; }
 /* slim pinned header after scrolling past the full one (header-wave.js) */
 .site-header.is-compact { position: fixed; top: 0; left: 0; right: 0; z-index: 50; animation: header-in .25s ease-out; }
-.site-header.is-compact .wrap { padding-top: 8px; padding-bottom: 8px; align-items: center; }
+.site-header.is-compact .wrap { padding-top: 12px; padding-bottom: 20px; align-items: center; }
 .site-header.is-compact .wrap { position: relative; }
-/* logo keeps its size and place but turns see-through, so it doesn't jump */
-.site-header.is-compact .lab-logo-link { position: absolute; right: 24px; top: 12px; margin: 0 !important; opacity: .28; pointer-events: none; animation: logo-fade .4s ease-out; }
-@keyframes logo-fade { from { opacity: 1; } to { opacity: .28; } }
+/* slim bar has no logo */
+.site-header.is-compact .lab-logo-link { display: none; }
 @keyframes header-in { from { transform: translateY(-100%); } to { transform: none; } }
 @media (max-width: 760px) {
   .site-header.is-compact .nav { display: flex; flex-wrap: nowrap; gap: 0 14px; overflow-x: auto; scrollbar-width: none; }
-  .site-header.is-compact .lab-logo-link { top: 14px; right: 12px; }
-  .site-header.is-compact nav { padding-right: 84px; }
 }
-@media (prefers-reduced-motion: reduce) { .site-header.is-compact, .site-header.is-compact .lab-logo-link { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .site-header.is-compact { animation: none; } }
 @media (max-width: 760px) {
   .site-header.is-compact nav { flex: 1 1 auto; min-width: 0; }
   .site-header.is-compact .nav a { white-space: nowrap; }
@@ -512,3 +509,7 @@ body { background: #fff; }
 .slider:not(.pub-slider) { max-width: 800px; }
 .slider:not(.pub-slider) .slides { aspect-ratio: 2 / 1; }
 .slider:not(.pub-slider) .slide img { object-position: 50% 78%; }
+/* marigold accent, used sparingly (decoration only, never text) */
+:root { --marigold: #e3a93b; }
+.page-head .page-title::after { content: ""; position: absolute; left: 0; bottom: -10px; width: 40px; height: 3px; background: var(--marigold); }
+.slider-dots button[aria-current="true"] { background: var(--marigold); }
