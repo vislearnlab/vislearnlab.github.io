@@ -463,3 +463,8 @@ body { background: #fff; }
 .site-header .wrap { align-items: flex-start; }
 .site-header nav { align-self: center; }
 @media (max-width: 760px) { .lab-logo-link { margin-bottom: -28px; } }
+/* bigger logo, top flush with the top edge of the bar */
+@media (min-width: 761px) {
+  .lab-logo-link { margin-top: -14px; margin-bottom: -66px; }
+  .lab-logo-link img, .home .lab-logo-link img { width: 184px; }
+}
