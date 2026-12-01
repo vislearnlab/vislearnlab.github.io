@@ -516,3 +516,4 @@ body { background: #fff; }
 .pub a.who:hover { color: var(--teal-dark); text-decoration-color: var(--marigold); }
 .slider-dots button[aria-current="true"] { background: var(--marigold); }
 .h2.current-studies { color: #c98b1f; }
+.studies-head + .join-ways { margin-top: 12px; }
