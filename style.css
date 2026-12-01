@@ -454,7 +454,7 @@ body { background: #fff; }
 /* People: smaller lab-photo carousel (same 4:3 ratio) */
 .slider:not(.pub-slider) { max-width: 640px; }
 /* light teal header bar (logo-header.png is logo-large.png with the white made transparent) */
-.site-header { background: #ddf0f5; box-shadow: 0 1px 0 #cfe3e9, 0 4px 14px rgba(27,106,128,.08); }
+.site-header { background: #e2eff3; box-shadow: 0 1px 0 #cfe3e9, 0 4px 14px rgba(27,106,128,.08); }
 .nav a { color: #31535d; }
 .nav a:hover { color: var(--teal-dark); }
 .nav a[aria-current="page"] { color: var(--teal-dark); font-weight: 700; }
