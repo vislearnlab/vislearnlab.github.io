@@ -516,13 +516,3 @@ body { background: #fff; }
 /* marigold bar under page titles, larger */
 .page-head .page-title::after { content: ""; position: absolute; left: 0; bottom: -14px; width: 72px; height: 5px; background: var(--marigold); }
 .page-head { margin-bottom: 36px; }
-/* title underline: a thin marigold line the width of the title */
-.page-head .page-title::after { width: 100%; height: 2px; bottom: -12px; }
-/* page titles in marigold, with a thin marigold rule across the content width */
-:root { --marigold-title: #b87d14; }
-.page-title { color: var(--marigold-title); }
-.page-head .page-title { position: static; }
-.page-head { position: relative; max-width: 800px; }
-.page-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 1px; background: var(--marigold); }
-.page-head .page-title::after { content: none; }
-.join-page .page-head { margin-bottom: 30px; }
