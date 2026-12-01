@@ -477,3 +477,5 @@ body { background: #fff; }
 /* logo: small gap above it; phone menu text one step smaller so the logo fits */
 @media (min-width: 761px) { .lab-logo-link { margin-top: -2px; margin-bottom: -60px; } }
 @media (max-width: 760px) { .nav a { font-size: 15px; } }
+/* Participate: Baby/Kid Science cards now follow the studies */
+.study + .join-ways { margin-top: 36px; }
