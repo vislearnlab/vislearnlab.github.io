@@ -451,3 +451,5 @@ body { background: #fff; }
 .join-page .lede-big { margin-bottom: 14px; }
 .join-page .jump { margin-bottom: 8px; }
 .join-page .prose .jump + .h2 { margin-top: 24px; }
+/* People: smaller lab-photo carousel (same 4:3 ratio) */
+.slider:not(.pub-slider) { max-width: 640px; }
