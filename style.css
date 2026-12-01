@@ -479,3 +479,30 @@ body { background: #fff; }
 @media (max-width: 760px) { .nav a { font-size: 15px; } }
 /* Participate: Baby/Kid Science cards now follow the studies */
 .study + .join-ways { margin-top: 36px; }
+/* slim pinned header after scrolling past the full one (header-wave.js) */
+.site-header.is-compact { position: fixed; top: 0; left: 0; right: 0; z-index: 50; animation: header-in .25s ease-out; }
+.site-header.is-compact .wrap { padding-top: 8px; padding-bottom: 8px; align-items: center; }
+.site-header.is-compact .lab-logo-link { margin: 0 !important; }
+.site-header.is-compact .lab-logo-link img { width: 58px !important; }
+.site-header.is-compact .nav a { font-size: 15px; }
+@keyframes header-in { from { transform: translateY(-100%); } to { transform: none; } }
+@media (max-width: 760px) {
+  .site-header.is-compact .nav { display: flex; flex-wrap: nowrap; gap: 0 14px; overflow-x: auto; scrollbar-width: none; }
+  .site-header.is-compact .lab-logo-link img { width: 40px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .site-header.is-compact { animation: none; } }
+@media (max-width: 760px) {
+  .site-header.is-compact nav { flex: 1 1 auto; min-width: 0; }
+  .site-header.is-compact .nav a { white-space: nowrap; }
+  .site-header.is-compact .lab-logo-link { flex: none; }
+}
+/* Join the lab: same text width as the Publications list */
+.join-page .prose { max-width: 800px; }
+.resources-page .prose { max-width: 800px; }
+/* one content width (800px, as on Publications) across pages */
+.person, .alumni, .people-group, .research-page .jump, .jump { max-width: 800px; }
+.intro-with-photo, .study, .join-ways, .museum-list { max-width: 800px; }
+/* BabyView drawing beside the Learning environment intro */
+.area-icon { float: right; width: 300px; height: auto; margin: 4px 0 12px 24px; }
+#environment + .area-icon + p + .area-fig { clear: both; }
+@media (max-width: 560px) { .area-icon { float: none; display: block; width: 100%; max-width: 320px; margin: 0 0 12px; } }
