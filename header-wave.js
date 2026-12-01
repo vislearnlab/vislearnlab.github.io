@@ -42,7 +42,7 @@
     var hr = header.getBoundingClientRect(), lr = logo.getBoundingClientRect();
     var W = hr.width, H = hr.height, s = lr.width / 360;
     var ox = lr.left - hr.left, oy = lr.top - hr.top;
-    var overhang = lr.bottom > hr.bottom - 4;
+    var overhang = lr.bottom > hr.bottom - 4 && !header.classList.contains('is-compact');
     var left, mid = [], right, sw;
     if (overhang) {
       for (var i = 0; i < TRACE.length; i += 2) mid.push([ox + TRACE[i] * s, oy + TRACE[i + 1] * s]);
