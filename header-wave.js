@@ -13,7 +13,7 @@
   svg.setAttribute('class', 'header-wave'); svg.setAttribute('aria-hidden', 'true');
   var fill = document.createElementNS(NS, 'path'), line = document.createElementNS(NS, 'path');
   fill.setAttribute('fill', BAR);
-  line.setAttribute('fill', 'none'); line.setAttribute('stroke', INK); line.setAttribute('stroke-linecap', 'round');
+  line.setAttribute('fill', INK);
   svg.appendChild(fill); svg.appendChild(line);
   header.insertBefore(svg, header.firstChild);
   header.classList.add('has-wave');
@@ -26,6 +26,15 @@
     }
     pts.push([x1, y0 + A * s * (Math.sin(K * (x1 - xr) / s + phase) - Math.sin(phase))]);
     return pts;
+  }
+  // filled ribbon along pts whose thickness goes from w0 (first point) to w1 (last point)
+  function ribbon(pts, w0, w1) {
+    var n = pts.length - 1, top = [], bot = [];
+    pts.forEach(function (p, i) {
+      var t = n ? i / n : 0, w = (w0 + (w1 - w0) * t * t * (3 - 2 * t)) / 2;
+      top.push([p[0], p[1] - w]); bot.push([p[0], p[1] + w]);
+    });
+    return d(top) + d(bot.reverse()).replace(/^M/, 'L') + 'Z';
   }
   function d(pts) { return pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(''); }
 
@@ -51,8 +60,13 @@
     svg.setAttribute('width', W); svg.setAttribute('height', maxY + sw + 2);
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + (maxY + sw + 2));
     fill.setAttribute('d', 'M0 0L' + W + ' 0' + d(all.slice().reverse()).replace(/^M/, 'L') + 'Z');
-    line.setAttribute('stroke-width', sw);
-    line.setAttribute('d', d(left) + (right.length ? d(right) : ''));
+    var thin = Math.max(0.6, sw * 0.18); // thickness at the page edges
+    if (right.length) {
+      line.setAttribute('d', ribbon(left, thin, sw) + ribbon(right, sw, thin));
+    } else { // phones: thickest in the middle, thin at both edges
+      var m = Math.floor(left.length / 2);
+      line.setAttribute('d', ribbon(left.slice(0, m + 1), thin, sw) + ribbon(left.slice(m), sw, thin));
+    }
   }
   draw();
   window.addEventListener('resize', draw);

@@ -471,3 +471,9 @@ body { background: #fff; }
 /* wavy header edge (header-wave.js draws it; without JS the plain bar stays) */
 .site-header.has-wave { background: transparent; box-shadow: none; }
 .header-wave { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; overflow: visible; }
+/* bigger menu text in the header bar */
+.nav a { font-size: 17px; }
+@media (max-width: 760px) { .nav a { font-size: 16px; } }
+/* logo: small gap above it; phone menu text one step smaller so the logo fits */
+@media (min-width: 761px) { .lab-logo-link { margin-top: -2px; margin-bottom: -60px; } }
+@media (max-width: 760px) { .nav a { font-size: 15px; } }
