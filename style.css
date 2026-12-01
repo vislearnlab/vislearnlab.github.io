@@ -673,3 +673,7 @@ a.nd:hover .nd-name { color: var(--teal-dark); text-decoration: underline; }
 .team-key .ki { white-space: nowrap; display: inline-flex; align-items: center; }
 .team-key .k, .team-key .k:first-child { margin: 0 6px 0 0; }
 .team-desc { margin: 0 0 4px; }
+/* Research tabs show one panel at a time */
+.tab-panel[hidden] { display: none; }
+.tab-panel[data-tab="overview"] > .h2:first-child, .tab-panel[data-tab="funding"] > .h2:first-child { margin-top: 0; }
+#overview { scroll-margin-top: 130px; }

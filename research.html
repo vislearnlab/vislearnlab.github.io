@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
   <link rel="icon" href="img/logo-large.png">
-  <link rel="stylesheet" href="style.css?v=202612011031">
+  <link rel="stylesheet" href="style.css?v=202612011036">
 </head>
 <body>
 <header class="site-header">
@@ -44,7 +44,8 @@
 <header class="page-head">
   <h1 class="page-title">Research</h1>
 </header>
-<nav class="sec-tabs" aria-label="Sections"><a href="#projects">Ongoing projects</a><a href="#environment">Learning environment</a><a href="#mechanisms">Learning mechanisms</a><a href="#representations">Representations</a><a href="#funding">Funding</a></nav>
+<nav class="sec-tabs" aria-label="Sections"><a href="#projects">Ongoing projects</a><a href="#overview">Research overview</a><a href="#funding">Funding</a></nav>
+<div class="tab-panel" data-tab="projects">
 <!-- projects:start -->
 <section class="teams-page">
 <h2 class="h2" id="projects">Ongoing projects</h2>
@@ -75,9 +76,12 @@
 </section>
 </section>
 <!-- projects:end -->
-<div class="prose wide">
+</div>
+<div class="prose wide tab-panel" data-tab="overview">
+<h2 class="h2" id="overview">Research overview</h2>
 <p>The lab focuses on understanding how we learn to derive meaning from what we see. This work sits at the intersection between vision science, developmental psychology, and machine learning. The lab primarily focuses on behavioral studies with infants and children and uses computational models both as tools for analyzing large, naturalistic datasets and as testbeds for modeling early learning.</p>
 <p>Our overarching goal is to create a grounded theory of visual concept learning—one that incorporates realistic estimates of what infants see, formalizes visual recognition and learning mechanisms, and makes concrete predictions of how visual concepts evolve throughout early development and into adulthood. To do so, our work focuses on three main research areas:</p>
+<p class="jump"><a href="#environment">Learning environment</a><span>·</span><a href="#mechanisms">Learning mechanisms</a><span>·</span><a href="#representations">Representations</a></p>
 <h2 class="h2" id="environment">Learning environment</h2>
 <img class="area-icon" src="img/babyview-drawing.jpg" alt="Line drawing of a seated child wearing the BabyView camera helmet, next to a circle showing the child's view of a parent reading" width="1400" height="783" loading="lazy">
 <p>What are the regularities in children’s everyday learning environment? And what are the consequences of these regularities for models and theories of visual concept learning? This line of work quantifies what's in view for infants and young children using video data from head-mounted cameras (see <a href="https://doi.org/10.3758/s13428-023-02206-1" target="_blank" rel="noopener">Long et al., 2024, <i>Behavior Research Methods</i></a>) and develops parent surveys that can capture variability in what young children experience. Our lab is part of the analysis team for the <a href="https://babyview-project.github.io/" target="_blank" rel="noopener">BabyView Project</a> and has several ongoing lines of work describing this dataset.</p>
@@ -123,6 +127,8 @@
 </div>
 
 <p class="more">See the <a href="publications.html">publications</a> page for the full list of papers from the lab, and feel free to get in touch with any questions!</p>
+</div>
+<div class="prose wide tab-panel" data-tab="funding">
 <h2 class="h2 funding-head" id="funding">Funding</h2>
 <ul class="funding">
 <li><b>National Institutes of Health K99/R00</b> (PI: Bria Long), 2022–2027. <i>Grounding models of category learning in the visual experiences of young children.</i></li>
@@ -133,23 +139,35 @@
   </div>
 </main>
 <script>
-// section tabs: stay below the pinned header, and mark the section in view
+// section tabs: one panel at a time; the tab bar stays below the pinned header
 (function () {
   var bar = document.querySelector('.sec-tabs'); if (!bar) return;
   var links = [].slice.call(bar.querySelectorAll('a'));
-  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-  var header = document.querySelector('.site-header'), last = -1;
+  var panels = [].slice.call(document.querySelectorAll('.tab-panel'));
+  var header = document.querySelector('.site-header');
   function top() { return header && header.classList.contains('is-compact') ? header.offsetHeight : 0; }
-  function update() {
-    bar.style.top = (top() ? top() - 14 : 0) + 'px'; bar.classList.toggle('is-pinned', !!top());
-    var y = top() + bar.offsetHeight + 90, cur = 0;
-    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= y) cur = i; });
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = secs.length - 1;
-    links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-    if (cur !== last && bar.scrollWidth > bar.clientWidth) { var a = links[cur]; bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); }
-    last = cur;
+  function pin() { bar.style.top = (top() ? top() - 14 : 0) + 'px'; bar.classList.toggle('is-pinned', !!top()); }
+  function show(hash, jump) {
+    var el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+    var panel = el ? el.closest('.tab-panel') : null;
+    if (!panel) panel = panels[0];
+    var name = panel.getAttribute('data-tab');
+    panels.forEach(function (p) { p.hidden = p !== panel; });
+    links.forEach(function (a) { if (a.getAttribute('href') === '#' + name) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (!jump) return;
+    var target = el && el.id !== name ? el : bar;
+    var y = target === bar ? Math.min(window.scrollY, bar.parentNode.offsetTop + bar.offsetTop) : target.getBoundingClientRect().top + window.scrollY - 130;
+    window.scrollTo(0, Math.max(0, y));
   }
-  function later() { requestAnimationFrame(update); }
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); var h = a.getAttribute('href');
+      history.replaceState(null, '', h); show(h, true);
+    });
+  });
+  window.addEventListener('hashchange', function () { show(location.hash, true); });
+  show(location.hash, !!location.hash);
+  function later() { requestAnimationFrame(pin); }
   window.addEventListener('scroll', later, { passive: true });
   window.addEventListener('resize', later);
   later();
@@ -158,7 +176,7 @@
 <footer class="site-footer">
   <div class="wrap"><span>Visual Learning Lab · Department of Psychology, UC San Diego · 9500 Gilman Dr., La Jolla, CA 92093</span><span class="foot-funding">Funding: <a href="research.html#funding">National Institutes of Health</a> · <a href="research.html#funding">Huo Family Foundation</a></span><span class="foot-links"><a href="mailto:vllcoordinator@ucsd.edu">vllcoordinator@ucsd.edu</a> · <a href="https://www.brialong.com" target="_blank" rel="noopener">Bria Long</a> · <a href="https://github.com/vislearnlab" target="_blank" rel="noopener">GitHub</a></span></div>
 </footer>
-<script src="header-wave.js?v=202612011031" defer></script>
-<script src="site.js?v=202612011031" defer></script>
+<script src="header-wave.js?v=202612011036" defer></script>
+<script src="site.js?v=202612011036" defer></script>
 </body>
 </html>
