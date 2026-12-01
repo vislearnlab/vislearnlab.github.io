@@ -686,3 +686,7 @@ a.nd:hover .nd-name { color: var(--teal-dark); text-decoration: underline; }
 /* first section right under the page title: no extra gap */
 .page-head:has(+ .people-group) { min-height: 0; margin-bottom: 18px; }
 .page-head + .people-group { margin-top: 0; }
+/* non-link note in a publication's tag row, e.g. "code in progress" */
+span.tag { white-space: nowrap; color: var(--muted); }
+span.tag::before { content: "["; }
+span.tag::after { content: "]"; }
