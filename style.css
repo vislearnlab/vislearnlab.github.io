@@ -458,3 +458,8 @@ body { background: #fff; }
 .nav a { color: #31535d; }
 .nav a:hover { color: var(--teal-dark); }
 .nav a[aria-current="page"] { color: var(--teal-dark); font-weight: 700; }
+/* logo badge hangs over the bottom edge of the header bar */
+.lab-logo-link { position: relative; z-index: 6; margin-bottom: -46px; }
+.site-header .wrap { align-items: flex-start; }
+.site-header nav { align-self: center; }
+@media (max-width: 760px) { .lab-logo-link { margin-bottom: -28px; } }
