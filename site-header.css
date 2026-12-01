@@ -1,7 +1,7 @@
 /* Lab header for pages outside the main site (e.g. the drawing explorers).
    Loaded by site-header.js; mirrors the header rules in style.css, scoped to
    .vll-header so the host page's own styles don't collide with it. */
-.vll-header { position: relative; z-index: 5; font-family: "Lato", "Helvetica Neue", Arial, sans-serif; background: linear-gradient(#fff, #d3eaf0); }
+.vll-header { position: relative; z-index: 5; font-family: "Lato", "Helvetica Neue", Arial, sans-serif; background: linear-gradient(#fff 45%, #e9f4f7 80%, #d3eaf0); }
 .vll-header.has-wave { background: transparent; }
 .vll-header * { box-sizing: border-box; }
 .vll-header .vll-wrap { max-width: 980px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }

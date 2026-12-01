@@ -15,7 +15,7 @@
   var defs = document.createElementNS(NS, 'defs'), grad = document.createElementNS(NS, 'linearGradient');
   grad.setAttribute('id', 'header-wave-grad'); grad.setAttribute('gradientUnits', 'userSpaceOnUse');
   grad.setAttribute('x1', 0); grad.setAttribute('x2', 0);
-  [[0, BAR_TOP], [1, BAR_BOTTOM]].forEach(function (st) {
+  [[0, BAR_TOP], [0.45, BAR_TOP], [0.8, '#e9f4f7'], [1, BAR_BOTTOM]].forEach(function (st) {
     var e = document.createElementNS(NS, 'stop'); e.setAttribute('offset', st[0]); e.setAttribute('stop-color', st[1]); grad.appendChild(e);
   });
   defs.appendChild(grad);
