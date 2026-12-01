@@ -513,6 +513,3 @@ body { background: #fff; }
 :root { --marigold: #e3a93b; --marigold-text: #a8700e; }
 .date, .study-age, .label { color: var(--marigold-text); }
 .slider-dots button[aria-current="true"] { background: var(--marigold); }
-/* marigold bar under page titles, larger */
-.page-head .page-title::after { content: ""; position: absolute; left: 0; bottom: -14px; width: 72px; height: 5px; background: var(--marigold); }
-.page-head { margin-bottom: 36px; }
