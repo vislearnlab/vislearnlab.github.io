@@ -672,3 +672,4 @@ a.nd:hover .nd-name { color: var(--teal-dark); text-decoration: underline; }
 .team-key { margin: 0 0 8px; gap: 6px 18px; }
 .team-key .ki { white-space: nowrap; display: inline-flex; align-items: center; }
 .team-key .k, .team-key .k:first-child { margin: 0 6px 0 0; }
+.team-desc { margin: 0 0 4px; }
