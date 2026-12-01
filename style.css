@@ -523,3 +523,81 @@ body { background: #fff; }
 
 /* eight menu items, one row: slightly smaller text and gaps on wide screens */
 @media (min-width: 761px) { .site-header:not(.is-compact) .nav, .site-header.is-compact .nav { gap: 2px 16px; } .nav a { font-size: 16px; } }
+
+/* readability: larger body text; marigold text deep enough to read (4.2:1 on white) */
+body { font-size: 16px; }
+.person p, .pub, .funding { font-size: 15.5px; }
+.h3 { font-size: 16.5px; }
+.q { font-size: 16px; }
+.h2.accent-head { color: #a8700e; }
+.jump a { color: #a8700e; text-decoration-color: rgba(168, 112, 14, .45); }
+.jump a:hover { color: #8f5f0a; }
+
+/* home: three ways in, set over the bottom of the coastline photo */
+.coast-band { height: 340px; }
+.paths { position: relative; margin-top: -150px; padding-bottom: 8px; background: linear-gradient(transparent 150px, var(--wash) 150px); }
+.path-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.path-card { display: block; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(27, 106, 128, .12), 0 6px 18px rgba(27, 106, 128, .10); transition: transform .15s, box-shadow .15s; }
+.path-card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 2px 4px rgba(27, 106, 128, .14), 0 10px 24px rgba(27, 106, 128, .14); }
+.path-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.path-card span { display: block; padding: 12px 16px 14px; font-size: 17px; color: var(--teal-dark); }
+.path-card:hover span { color: var(--teal); }
+@media (max-width: 760px) {
+  .coast-band { height: 200px; }
+  .paths { margin-top: -90px; background: linear-gradient(transparent 90px, var(--wash) 90px); }
+  .path-cards { grid-template-columns: 1fr; gap: 12px; }
+  .path-card { display: grid; grid-template-columns: 120px 1fr; align-items: center; }
+  .path-card img { height: 100%; aspect-ratio: auto; min-height: 80px; }
+}
+@media (prefers-reduced-motion: reduce) { .path-card, .path-card:hover { transition: none; transform: none; } }
+
+/* people: undergraduates as a compact grid; bios open on click */
+.person-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 28px 24px; max-width: 800px; margin-top: 22px; align-items: start; }
+.person-card { display: block; margin: 0; text-align: center; }
+.person-card img { width: 130px; height: 130px; margin: 0 auto 10px; }
+.person-card .person-name { font-size: 16px; }
+.person-card .person-role { margin: 2px 0 6px; font-size: 14.5px; }
+.person-card details { text-align: left; }
+.person-card summary { cursor: pointer; text-align: center; color: var(--teal); font-size: 14.5px; list-style: none; }
+.person-card summary::-webkit-details-marker { display: none; }
+.person-card summary::after { content: " +"; }
+.person-card details[open] summary::after { content: " –"; }
+.person-card details p { font-size: 14.5px; margin: 8px 0 0; }
+.person-card:has(details[open]) { grid-column: 1 / -1; display: grid; grid-template-columns: 130px minmax(0, 1fr); column-gap: 24px; text-align: left; }
+.person-card:has(details[open]) img { grid-row: 1 / span 3; margin: 0; }
+.person-card:has(details[open]) summary { text-align: left; }
+.person-card:has(details[open]) { align-content: start; }
+.person-card:has(details[open]) .person-name { margin-top: 4px; }
+@media (max-width: 560px) {
+  .person-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .person-card img { width: 110px; height: 110px; }
+  .person-card:has(details[open]) { display: block; text-align: center; }
+  .person-card:has(details[open]) img { margin: 0 auto 10px; }
+  .person-card:has(details[open]) summary { text-align: center; }
+}
+.person-card:has(details[open]) { grid-template-rows: auto auto 1fr; }
+.person-card:has(details[open]) .person-name { grid-row: 1; grid-column: 2; }
+.person-card:has(details[open]) .person-role { grid-row: 2; grid-column: 2; }
+.person-card:has(details[open]) details { grid-row: 3; grid-column: 2; }
+.person-card:has(details[open]) { row-gap: 0; }
+
+/* research: one consistent size for single figures (tall ones no longer dominate); explorer screenshot as a small thumbnail */
+.research-page .area-fig:not(.half):not(.strip):not(.side) img { width: auto; max-width: 100%; max-height: 400px; margin: 0 auto; }
+.research-page .area-fig:not(.half):not(.strip):not(.side) figcaption { text-align: center; }
+.research-page .area-fig.side { max-width: 800px; grid-template-columns: 240px minmax(0, 1fr); }
+
+/* footer: funders on their own line */
+.site-footer .foot-funding { order: 3; flex-basis: 100%; }
+.site-footer .foot-funding a { color: inherit; }
+
+/* phones: three-column menu plus logo must fit in 360px */
+@media (max-width: 760px) {
+  .nav { gap: 4px 12px; }
+  .nav a { font-size: 14.5px; }
+  .path-card img { height: 92px; min-height: 0; }
+}
+@media (max-width: 400px) { .lab-logo-link img { width: 60px; } }
+@media (max-width: 760px) {
+  .site-header:not(.is-compact) nav { flex: 1 1 auto; min-width: 0; }
+  .site-header:not(.is-compact) .nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+}
