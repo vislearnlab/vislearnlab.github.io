@@ -509,7 +509,10 @@ body { background: #fff; }
 .slider:not(.pub-slider) { max-width: 800px; }
 .slider:not(.pub-slider) .slides { aspect-ratio: 2 / 1; }
 .slider:not(.pub-slider) .slide img { object-position: 50% 78%; }
-/* marigold accent, used sparingly (decoration only, never text) */
-:root { --marigold: #e3a93b; }
-.page-head .page-title::after { content: ""; position: absolute; left: 0; bottom: -10px; width: 40px; height: 3px; background: var(--marigold); }
+/* marigold accent, used sparingly: deeper shade for small text (dates, study ages, labels), bright shade for the active slideshow dot */
+:root { --marigold: #e3a93b; --marigold-text: #a8700e; }
+.date, .study-age, .label { color: var(--marigold-text); }
 .slider-dots button[aria-current="true"] { background: var(--marigold); }
+/* marigold bar under page titles, larger */
+.page-head .page-title::after { content: ""; position: absolute; left: 0; bottom: -14px; width: 72px; height: 5px; background: var(--marigold); }
+.page-head { margin-bottom: 36px; }
