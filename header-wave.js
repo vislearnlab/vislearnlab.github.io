@@ -66,9 +66,9 @@
     var maxY = Math.max.apply(null, all.map(function (p) { return p[1]; }));
     svg.setAttribute('width', W); svg.setAttribute('height', maxY + sw + 2);
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + (maxY + sw + 2));
-    // white over most of the bar, fading to light teal over the last ~70px above the wave
+    // one smooth fade: white at the top of the bar to light teal at the wave
     var minY = Math.min.apply(null, all.map(function (p) { return p[1]; }));
-    grad.setAttribute('y1', Math.max(0, minY - 70)); grad.setAttribute('y2', maxY);
+    grad.setAttribute('y1', 0); grad.setAttribute('y2', minY);
     fill.setAttribute('d', 'M0 0L' + W + ' 0' + d(all.slice().reverse()).replace(/^M/, 'L') + 'Z');
     var thin = Math.max(0.6, sw * 0.18); // thickness at the page edges
     if (right.length) {

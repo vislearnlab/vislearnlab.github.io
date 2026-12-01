@@ -454,7 +454,7 @@ body { background: #fff; }
 /* People: smaller lab-photo carousel (same 4:3 ratio) */
 .slider:not(.pub-slider) { max-width: 640px; }
 /* light teal header bar (logo-header.png is logo-large.png with the white made transparent) */
-.site-header { background: linear-gradient(#fff 45%, #d3eaf0); box-shadow: 0 1px 0 #cfe3e9, 0 4px 14px rgba(27,106,128,.08); }
+.site-header { background: linear-gradient(#fff, #d3eaf0); box-shadow: 0 1px 0 #cfe3e9, 0 4px 14px rgba(27,106,128,.08); }
 .nav a { color: #31535d; }
 .nav a:hover { color: var(--teal-dark); }
 .nav a[aria-current="page"] { color: var(--teal-dark); font-weight: 700; }
@@ -514,7 +514,5 @@ body { background: #fff; }
 :root { --marigold: #e3a93b; }
 .pub a.who { text-decoration-color: var(--marigold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .pub a.who:hover { color: var(--teal-dark); text-decoration-color: var(--marigold); }
-.nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--marigold); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .slider-dots button[aria-current="true"] { background: var(--marigold); }
-/* current menu item: marigold highlighter instead of underline */
-.nav a[aria-current="page"] { text-decoration: none; background: #f1c45f; color: #17414e; padding: 3px 8px; margin: -3px -8px; border-radius: 3px; }
+.h2.current-studies { color: #c98b1f; }
