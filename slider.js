@@ -24,6 +24,7 @@
         s.querySelectorAll('a').forEach(function (a) { a.tabIndex = on ? 0 : -1; });
       });
       dots.querySelectorAll('button').forEach(function (d, n) { d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+      root.dispatchEvent(new CustomEvent('slider:change', { detail: i }));
     }
     function restart() {
       if (still) return;
@@ -35,6 +36,8 @@
     root.addEventListener('mouseenter', function () { clearInterval(timer); });
     root.addEventListener('mouseleave', restart);
     root.addEventListener('focusin', function () { clearInterval(timer); });
+    // other scripts can jump the slider (photos page section buttons)
+    root.addEventListener('slider:go', function (e) { show(e.detail); restart(); });
     show(0);
     restart();
   });

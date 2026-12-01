@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
   <link rel="icon" href="img/logo-large.png">
-  <link rel="stylesheet" href="style.css?v=202611302302">
+  <link rel="stylesheet" href="style.css?v=202612010917">
 </head>
 <body>
 <header class="site-header">
@@ -28,6 +28,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="join-the-lab.html">Join the lab</a></li>
         <li><a href="people.html" aria-current="page">People</a></li>
+        <li><a href="photos.html">Photos</a></li>
         <li><a href="research.html">Research</a></li>
         <li><a href="publications.html">Publications</a></li>
         <li><a href="resources.html">Resources</a></li>
@@ -43,17 +44,20 @@
 <header class="page-head">
   <h1 class="page-title">People</h1>
 </header>
+<p class="jump"><a href="people.html" aria-current="page">Lab members</a><span>·</span><a href="research.html#projects">Ongoing projects</a></p>
 <div class="slider" aria-roledescription="carousel" aria-label="Lab photos">
   <div class="slides">
     <figure class="slide is-active"><img src="img/group-2.jpg" alt="Visual Learning Lab members on a lawn at UC San Diego" width="1400" height="1050"></figure>
     <figure class="slide"><img src="img/group-3.jpg" alt="Lab members on a canal bridge in Amsterdam" width="1400" height="1050" loading="lazy"></figure>
+    <figure class="slide"><img src="img/group-4.jpg" alt="Lab members on a lawn at UC San Diego, standing and kneeling" width="1400" height="1050" loading="lazy"></figure>
+    <figure class="slide"><img src="img/group-5.jpg" alt="Lab members in a meeting room" width="1400" height="1050" loading="lazy"></figure>
     <figure class="slide"><img src="img/group-1.jpg" alt="Visual Learning Lab members at the beach" width="1400" height="1050"></figure>
   </div>
   <button class="slider-btn prev" type="button" aria-label="Previous photo">&#8249;</button>
   <button class="slider-btn next" type="button" aria-label="Next photo">&#8250;</button>
   <div class="slider-dots"></div>
 </div>
-<script src="slider.js?v=202611302302" defer></script>
+<script src="slider.js?v=202612010917" defer></script>
 <h2 class="h2 people-group">Lab director</h2>
 <article class="person" id="bria-long">
   <img src="img/people/bria-long.jpg" alt="Bria Long" width="396" height="406" loading="lazy">
@@ -161,6 +165,34 @@
   <div class="person-bio"><p>Tavishi is a 3rd year undergraduate student at UC San Diego, double majoring in Cognitive Science: Machine Learning/Neural Computation, and Cinematic Arts, with a minor in Mathematics. She is interested in understanding how exposure to different visual and auditory stimuli can influence learning mechanisms, cognitive development, and emotional perception in children and adults. She hopes to explore these areas through computational and statistical modeling, as well as behavioral experiments. Outside of the lab, Tavishi enjoys filmmaking, singing, acting, and playing guitar.</p></div>
 </article>
 </div>
+<h2 class="h2 people-group" id="collaborators">Collaborators</h2>
+<div class="person-grid collab-grid">
+<article class="person person-card" id="martin-zettersten">
+  <img src="img/people/martin-zettersten.jpg" alt="Martin Zettersten" width="400" height="400" loading="lazy">
+  <h3 class="person-name"><a href="https://mzettersten.github.io/" target="_blank" rel="noopener">Martin Zettersten</a></h3>
+  <p class="person-role">Cognitive Science, UC San Diego</p>
+</article>
+<article class="person person-card" id="tim-brady">
+  <img src="img/people/tim-brady.jpg" alt="Tim Brady" width="325" height="400" loading="lazy">
+  <h3 class="person-name"><a href="https://bradylab.ucsd.edu/" target="_blank" rel="noopener">Tim Brady</a></h3>
+  <p class="person-role">Psychology, UC San Diego</p>
+</article>
+<article class="person person-card" id="adena-schachner">
+  <img src="img/people/adena-schachner.jpg" alt="Adena Schachner" width="313" height="400" loading="lazy">
+  <h3 class="person-name"><a href="https://madlab.ucsd.edu/" target="_blank" rel="noopener">Adena Schachner</a></h3>
+  <p class="person-role">Psychology, UC San Diego</p>
+</article>
+<article class="person person-card" id="mikka-hoffman">
+  <img src="img/people/mikka-hoffman.jpg" alt="Mikka Hoffman" width="306" height="400" loading="lazy">
+  <h3 class="person-name"><a href="https://madlab.ucsd.edu/" target="_blank" rel="noopener">Mikka Hoffman</a></h3>
+  <p class="person-role">Psychology, UC San Diego</p>
+</article>
+<article class="person person-card" id="alvin-tan">
+  <img src="img/people/alvin-tan.jpg" alt="Alvin Tan" width="400" height="400" loading="lazy">
+  <h3 class="person-name"><a href="https://alvinwmtan.github.io/" target="_blank" rel="noopener">Alvin Tan</a></h3>
+  <p class="person-role">Psychology, Stanford University</p>
+</article>
+</div>
 <h2 class="h2 people-group">Alumni</h2>
 <ul class="alumni">
 <li id="tarun-sepuri"><b>Tarun Sepuri</b>, now a graduate student in <a href="https://langcog.stanford.edu/" target="_blank" rel="noopener">Mike Frank's lab</a> at Stanford</li>
@@ -176,8 +208,8 @@
 <footer class="site-footer">
   <div class="wrap"><span>Visual Learning Lab · Department of Psychology, UC San Diego · 9500 Gilman Dr., La Jolla, CA 92093</span><span class="foot-funding">Funding: <a href="research.html#funding">National Institutes of Health</a> · <a href="research.html#funding">Huo Family Foundation</a></span><span class="foot-links"><a href="mailto:vllcoordinator@ucsd.edu">vllcoordinator@ucsd.edu</a> · <a href="https://www.brialong.com" target="_blank" rel="noopener">Bria Long</a> · <a href="https://github.com/vislearnlab" target="_blank" rel="noopener">GitHub</a></span></div>
 </footer>
-<script src="header-wave.js?v=202611302302" defer></script>
-<script src="site.js?v=202611302302" defer></script>
+<script src="header-wave.js?v=202612010917" defer></script>
+<script src="site.js?v=202612010917" defer></script>
 <script>
 (function () {
   var b = document.querySelector('.bios-toggle'), g = document.querySelector('.person-grid'); if (!b || !g) return;

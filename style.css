@@ -522,7 +522,7 @@ body { background: #fff; }
 .jump a:hover { color: #a8700e; text-decoration-color: currentColor; }
 
 /* eight menu items, one row: slightly smaller text and gaps on wide screens */
-@media (min-width: 761px) { .site-header:not(.is-compact) .nav, .site-header.is-compact .nav { gap: 2px 16px; } .nav a { font-size: 16px; } }
+@media (min-width: 761px) { .site-header:not(.is-compact) .nav, .site-header.is-compact .nav { gap: 2px 14px; } .nav a { font-size: 15px; } }
 
 /* readability: larger body text; marigold text deep enough to read (4.2:1 on white) */
 body { font-size: 16px; }
@@ -602,3 +602,73 @@ body { font-size: 16px; }
 .bios-toggle:hover { border-color: var(--teal); color: var(--teal-dark); }
 .bios-toggle::after { content: " +"; }
 .bios-toggle[aria-expanded="true"]::after { content: " –"; }
+
+/* ongoing projects page (teams.html): image on the left; text, subprojects and people on the right */
+.teams-page .team { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 14px 32px; align-items: start; padding: 28px 0; border-top: 1px solid #dbeaee; }
+.team-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; display: block; background: #f2f4f4; }
+.teams-page .team .h2 { margin: 0 0 8px; }
+.team-q { margin: 0 0 10px; font-style: italic; }
+.team-subs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: 14.5px; }
+.team-subs li { background: #eef6f8; color: #31535d; border-radius: 999px; padding: 2px 11px; }
+.team-more { margin: 10px 0 0; font-size: 15px; }
+.team-more a::after { content: " ↗"; }
+.team-key { font-size: 14px; color: #4d6b73; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; margin: -18px 0 8px; }
+.team-key .k { width: 14px; height: 14px; border-radius: 50%; display: inline-block; margin: 0 6px 0 18px; border: 3px solid; }
+.team-key .k:first-child { margin-left: 0; }
+.k-g, .nd-g img, .nd-g .nd-ini { border-color: #1f4e6b !important; }
+.k-u, .nd-u img, .nd-u .nd-ini { border-color: #7cc6d6 !important; }
+.k-c, .nd-c img, .nd-c .nd-ini { border-color: #c4ced2 !important; }
+.team-people { display: grid; grid-template-columns: repeat(auto-fill, 92px); gap: 14px 10px; margin-top: 18px; }
+.nd { display: flex; flex-direction: column; align-items: center; text-align: center; color: inherit; text-decoration: none; font-size: 13px; line-height: 1.25; }
+.nd img, .nd-ini { width: 62px; height: 62px; border-radius: 50%; object-fit: cover; border: 3px solid; background: #fff; display: block; margin-bottom: 5px; }
+.nd-ini { display: flex; align-items: center; justify-content: center; background: #eef6f8; color: #31535d; font-size: 17px; letter-spacing: .04em; }
+a.nd:hover .nd-name { color: var(--teal-dark); text-decoration: underline; }
+@media (max-width: 760px) {
+  .teams-page .team { grid-template-columns: 1fr; }
+  .team-people { grid-template-columns: repeat(auto-fill, 78px); }
+  .nd { font-size: 12px; }
+  .nd img, .nd-ini { width: 54px; height: 54px; }
+}
+.jump a[aria-current="page"] { color: var(--ink, #31535d); font-weight: 700; text-decoration: none; }
+.person-card .person-name a { color: inherit; text-decoration: none; }
+.person-card .person-name a:hover { color: var(--teal-dark); text-decoration: underline; }
+/* jump links wrap between items (there is no space around the dot separators) */
+.jump { display: flex; flex-wrap: wrap; align-items: baseline; row-gap: 2px; }
+.home-jump { margin: 18px 0 0; padding-bottom: 0; border-bottom: 0; }
+/* photos page: one slider, whole photos (no cropping), marigold section buttons */
+.photo-secs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+.photo-secs button { font: 400 14.5px/1 var(--font); padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--marigold); background: #fff; color: #8a5a08; cursor: pointer; }
+.photo-secs button:hover { background: #fdf3e0; }
+.photo-secs button[aria-pressed="true"] { background: var(--marigold); color: #2f2003; font-weight: 700; }
+.slider.photo-slider { max-width: none; }
+.slider.photo-slider .slides { aspect-ratio: auto; height: 600px; background: #fff; }
+.slider.photo-slider .slide { display: flex; flex-direction: column; }
+.slider.photo-slider .ph { flex: 1; min-height: 0; background: #f2f4f4; border-radius: 4px; }
+.slider.photo-slider .slide img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.slider.photo-slider figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; color: #4a5b61; text-align: center; min-height: 44px; }
+.slider.photo-slider .slider-btn { top: 280px; }
+@media (max-width: 760px) {
+  .slider.photo-slider .slides { height: 400px; }
+  .slider.photo-slider .slider-btn { top: 170px; }
+  .photo-secs button { font-size: 13.5px; padding: 7px 11px; }
+}
+.team-img.fig img { object-fit: contain; background: #fff; }
+/* Research: section tabs that stay under the pinned header */
+.sec-tabs { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 -24px 26px; padding: 10px 24px; background: rgba(255,255,255,.96); border-bottom: 1px solid #e6eef0; }
+.sec-tabs a { font-size: 14.5px; line-height: 1; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--marigold); color: #8a5a08; text-decoration: none; background: #fff; white-space: nowrap; }
+.sec-tabs a:hover { background: #fdf3e0; color: #6f4806; }
+.sec-tabs a[aria-current="true"] { background: var(--marigold); color: #2f2003; font-weight: 700; }
+#projects, #environment, #mechanisms, #representations, #funding { scroll-margin-top: 130px; }
+.teams-page #projects { margin-top: 0; }
+.team-title { font-size: 19px; font-weight: 400; color: var(--teal-dark); margin: 0 0 8px; }
+.team-img.tall img { aspect-ratio: 3 / 4; }
+@media (max-width: 760px) {
+  .sec-tabs { margin: 0 -16px 20px; padding: 8px 16px; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .sec-tabs a { font-size: 13.5px; padding: 7px 11px; }
+  .team-img.tall img { aspect-ratio: 4 / 3; }
+}
+.sec-tabs.is-pinned { padding-top: 26px; background: #fff; }
+.teams-page + .prose { margin-top: 36px; padding-top: 26px; border-top: 1px solid #dbeaee; }
+.team-key { margin: 0 0 8px; gap: 6px 18px; }
+.team-key .ki { white-space: nowrap; display: inline-flex; align-items: center; }
+.team-key .k, .team-key .k:first-child { margin: 0 6px 0 0; }
