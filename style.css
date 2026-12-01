@@ -468,3 +468,6 @@ body { background: #fff; }
   .lab-logo-link { margin-top: -14px; margin-bottom: -66px; }
   .lab-logo-link img, .home .lab-logo-link img { width: 184px; }
 }
+/* wavy header edge (header-wave.js draws it; without JS the plain bar stays) */
+.site-header.has-wave { background: transparent; box-shadow: none; }
+.header-wave { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; overflow: visible; }
