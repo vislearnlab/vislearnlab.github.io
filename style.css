@@ -516,3 +516,5 @@ body { background: #fff; }
 .pub a.who:hover { color: var(--teal-dark); text-decoration-color: var(--marigold); }
 .nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--marigold); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .slider-dots button[aria-current="true"] { background: var(--marigold); }
+/* current menu item: marigold highlighter instead of underline */
+.nav a[aria-current="page"] { text-decoration: none; background: #f1c45f; color: #17414e; padding: 3px 8px; margin: -3px -8px; border-radius: 3px; }
