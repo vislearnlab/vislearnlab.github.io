@@ -517,3 +517,6 @@ body { background: #fff; }
 .slider-dots button[aria-current="true"] { background: var(--marigold); }
 .h2.accent-head { color: #c98b1f; } /* marigold headings: Our current studies, Upcoming talks, Recent news */
 .studies-head + .join-ways { margin-top: 12px; }
+/* section jump links (Research, Join) in marigold */
+.jump a { color: #c98b1f; text-decoration-color: rgba(201, 139, 31, .45); }
+.jump a:hover { color: #a8700e; text-decoration-color: currentColor; }
