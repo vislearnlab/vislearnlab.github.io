@@ -677,3 +677,7 @@ a.nd:hover .nd-name { color: var(--teal-dark); text-decoration: underline; }
 .tab-panel[hidden] { display: none; }
 .tab-panel[data-tab="overview"] > .h2:first-child, .tab-panel[data-tab="funding"] > .h2:first-child { margin-top: 0; }
 #overview { scroll-margin-top: 130px; }
+/* space between links in a row (replaces dot separators) */
+.sep { display: inline-block; width: 1.25em; }
+.jump .sep { display: none; }
+.jump { column-gap: 22px; }
