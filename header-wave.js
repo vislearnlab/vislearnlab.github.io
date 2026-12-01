@@ -69,6 +69,25 @@
     }
   }
   draw();
+
+  // Pinned header: once the full header has scrolled away, show a slim fixed
+  // version (small logo, one row of links). A spacer keeps the page from jumping.
+  var spacer = document.createElement('div');
+  spacer.className = 'header-spacer';
+  header.parentNode.insertBefore(spacer, header.nextSibling);
+  var fullH = 0, compact = false;
+  function measure() { if (!compact) fullH = header.offsetHeight; }
+  function onScroll() {
+    var want = window.scrollY > fullH + 20;
+    if (want === compact) return;
+    compact = want;
+    spacer.style.height = compact ? fullH + 'px' : '0';
+    header.classList.toggle('is-compact', compact);
+    draw();
+  }
+  measure();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measure(); onScroll(); });
   window.addEventListener('resize', draw);
   window.addEventListener('load', draw);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
