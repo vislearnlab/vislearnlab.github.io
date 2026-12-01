@@ -442,3 +442,7 @@ body { background: #fff; }
 .join-way.kids img { width: 200px; justify-self: center; }
 .join-way.baby img { width: 100px; justify-self: center; }
 @media (max-width: 560px) { .join-way.baby, .join-way.kids { grid-template-columns: minmax(0, 1fr); } .join-way.kids img { width: 180px; justify-self: start; } .join-way.baby img { width: 80px; justify-self: start; } }
+/* align study photos with the Kid Science / Baby Science logo column */
+.study:has(> img) { grid-template-columns: 200px minmax(0, 1fr); gap: 28px; }
+.study > img { width: 200px; }
+@media (max-width: 560px) { .study:has(> img) { grid-template-columns: 110px minmax(0, 1fr); gap: 14px; } .study > img { width: 110px; } }
