@@ -509,7 +509,7 @@ body { background: #fff; }
 .slider:not(.pub-slider) { max-width: 800px; }
 .slider:not(.pub-slider) .slides { aspect-ratio: 2 / 1; }
 .slider:not(.pub-slider) .slide img { object-position: 50% 78%; }
-/* marigold accent, used sparingly: deeper shade for small text (dates, study ages, labels), bright shade for the active slideshow dot */
-:root { --marigold: #e3a93b; --marigold-text: #a8700e; }
-.date, .study-age, .label { color: var(--marigold-text); }
-.slider-dots button[aria-current="true"] { background: var(--marigold); }
+/* accent: deep navy, used sparingly (dates, study ages, labels, active slideshow dot) */
+:root { --navy: #1f2f5c; }
+.date, .study-age, .label { color: var(--navy); }
+.slider-dots button[aria-current="true"] { background: var(--navy); }
