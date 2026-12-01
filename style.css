@@ -520,3 +520,6 @@ body { background: #fff; }
 /* section jump links (Research, Join) in marigold */
 .jump a { color: #c98b1f; text-decoration-color: rgba(201, 139, 31, .45); }
 .jump a:hover { color: #a8700e; text-decoration-color: currentColor; }
+
+/* eight menu items, one row: slightly smaller text and gaps on wide screens */
+@media (min-width: 761px) { .site-header:not(.is-compact) .nav, .site-header.is-compact .nav { gap: 2px 16px; } .nav a { font-size: 16px; } }

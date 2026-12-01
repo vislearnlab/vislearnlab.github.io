@@ -6,8 +6,8 @@
 .vll-header * { box-sizing: border-box; }
 .vll-header .vll-wrap { max-width: 980px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
 .vll-header nav { align-self: center; }
-.vll-header .nav { display: flex; flex-wrap: wrap; gap: 2px 22px; margin: 0; padding: 0; list-style: none; }
-.vll-header .nav a { font-size: 17px; line-height: 1.65; color: #31535d; text-decoration: none; font-weight: 400; }
+.vll-header .nav { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; padding: 0; list-style: none; }
+.vll-header .nav a { font-size: 16px; line-height: 1.65; color: #31535d; text-decoration: none; font-weight: 400; }
 .vll-header .nav a:hover { color: #1b6a80; text-decoration: none; }
 .vll-header .nav a[aria-current="page"] { color: #1b6a80; font-weight: 700; }
 .vll-header .lab-logo-link { flex: none; line-height: 0; position: relative; z-index: 6; margin-top: -2px; margin-bottom: -60px; }
