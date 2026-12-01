@@ -1,0 +1,34 @@
+/* Lab header for pages outside the main site (e.g. the drawing explorers).
+   Loaded by site-header.js; mirrors the header rules in style.css, scoped to
+   .vll-header so the host page's own styles don't collide with it. */
+.vll-header { position: relative; z-index: 5; font-family: "Lato", "Helvetica Neue", Arial, sans-serif; background: linear-gradient(#fff, #d3eaf0); }
+.vll-header.has-wave { background: transparent; }
+.vll-header * { box-sizing: border-box; }
+.vll-header .vll-wrap { max-width: 980px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.vll-header nav { align-self: center; }
+.vll-header .nav { display: flex; flex-wrap: wrap; gap: 2px 22px; margin: 0; padding: 0; list-style: none; }
+.vll-header .nav a { font-size: 17px; line-height: 1.65; color: #31535d; text-decoration: none; font-weight: 400; }
+.vll-header .nav a:hover { color: #1b6a80; text-decoration: none; }
+.vll-header .nav a[aria-current="page"] { color: #1b6a80; font-weight: 700; }
+.vll-header .lab-logo-link { flex: none; line-height: 0; position: relative; z-index: 6; margin-top: -2px; margin-bottom: -60px; }
+.vll-header .lab-logo-link img { width: 184px; height: auto; display: block; }
+.vll-header .header-wave { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; overflow: visible; }
+@media (max-width: 760px) {
+  .vll-header .vll-wrap { gap: 14px; align-items: center; }
+  .vll-header nav { order: 1; }
+  .vll-header .nav { display: grid; grid-template-columns: repeat(3, max-content); gap: 4px 16px; }
+  .vll-header .nav a { font-size: 15px; }
+  .vll-header .lab-logo-link { order: 2; margin: 0 0 0 auto; }
+  .vll-header .lab-logo-link img { width: 72px; }
+}
+/* slim bar once the page is scrolled (header-wave.js toggles .is-compact) */
+.vll-header.is-compact { position: fixed; top: 0; left: 0; right: 0; z-index: 50; animation: vll-header-in .25s ease-out; }
+.vll-header.is-compact .vll-wrap { padding-top: 12px; padding-bottom: 20px; align-items: center; }
+.vll-header.is-compact .lab-logo-link { display: none; }
+@keyframes vll-header-in { from { transform: translateY(-100%); } to { transform: none; } }
+@media (max-width: 760px) {
+  .vll-header.is-compact nav { flex: 1 1 auto; min-width: 0; }
+  .vll-header.is-compact .nav { display: flex; flex-wrap: nowrap; gap: 0 14px; overflow-x: auto; scrollbar-width: none; }
+  .vll-header.is-compact .nav a { white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .vll-header.is-compact { animation: none; } }
