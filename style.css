@@ -852,3 +852,6 @@ a.zoom { display: block; cursor: zoom-in; }
 /* small paper citation under a project image */
 .team-cite { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
 .area-icon-link { display: contents; }
+.area-fig.square { max-width: 520px; }
+/* the enlarged image may be larger than the screen: show it at its own size */
+.zoom-box.is-full .zoom-stage img { width: auto; }
