@@ -39,3 +39,6 @@
 }
 /* current menu item: look bold without changing its width, so the menu is the same size on every page */
 .vll-header .nav a[aria-current="page"] { font-weight: 400; text-shadow: .45px 0 0 currentColor, -.45px 0 0 currentColor; }
+/* compact header: solid white under the wave, with a short fade, so page text doesn't show through around the wave */
+.vll-header.has-wave.is-compact { background: #fff; }
+.vll-header.is-compact::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 22px; background: linear-gradient(#fff 35%, rgba(255,255,255,0)); pointer-events: none; }
