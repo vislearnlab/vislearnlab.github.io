@@ -772,3 +772,9 @@ span.tag::after { content: "]"; }
 .join-inline .pb-sub { display: none; }
 .join-inline .pb-title { font-size: 24px; }
 @media (max-width: 760px) { .join-inline .pb-sub { display: block; } }
+/* small figure beside recent publications */
+.pub.has-fig { display: flow-root; }
+.pub-fig { float: right; width: 150px; max-height: 120px; object-fit: contain; object-position: 50% 0; margin: 2px 0 8px 20px; background: #fff; border: 1px solid #e3ecef; border-radius: 4px; padding: 4px; }
+@media (max-width: 560px) { .pub-fig { width: 110px; max-height: 90px; margin-left: 14px; } }
+.pub-fig { width: 200px; height: 112px; max-height: none; object-position: 50% 50%; }
+@media (max-width: 560px) { .pub-fig { width: 124px; height: 76px; } }
