@@ -855,3 +855,17 @@ a.zoom { display: block; cursor: zoom-in; }
 .area-fig.square { max-width: 520px; }
 /* the enlarged image may be larger than the screen: show it at its own size */
 .zoom-box.is-full .zoom-stage img { width: auto; }
+/* People: current lab members default to one team grid (photo, name, role); "Show bios" switches to the full bios */
+.lab-members:not(.show-bios) { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 30px 24px; max-width: 800px; margin-top: 24px; align-items: start; }
+.lab-members:not(.show-bios) > .people-group { display: none; }
+.lab-members:not(.show-bios) .person-grid { display: contents; }
+.lab-members:not(.show-bios) > .person { display: block; margin: 0; text-align: center; }
+.lab-members:not(.show-bios) > .person img { display: block; width: 130px; height: 130px; margin: 0 auto 10px; }
+.lab-members:not(.show-bios) > .person > div > :not(.person-name):not(.person-role) { display: none; }
+.lab-members:not(.show-bios) .person-name { font-size: 16px; }
+.lab-members:not(.show-bios) .person-role { margin: 2px 0 0; font-size: 14.5px; }
+.lab-members.show-bios .team-role { display: none; }
+@media (max-width: 560px) {
+  .lab-members:not(.show-bios) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .lab-members:not(.show-bios) > .person img { width: 110px; height: 110px; }
+}

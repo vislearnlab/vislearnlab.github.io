@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="img/favicon-96.png?v=202612012132">
   <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png?v=202612012132">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=202612012132">
-  <link rel="stylesheet" href="style.css?v=202612012148">
+  <link rel="stylesheet" href="style.css?v=202612012154">
 </head>
 <body>
 <header class="site-header">
@@ -48,11 +48,14 @@
 <header class="page-head">
   <h1 class="page-title">People</h1>
 </header>
+<button class="bios-toggle" type="button" aria-expanded="false" aria-controls="lab-members">Show bios</button>
+<div class="lab-members" id="lab-members">
 <h2 class="h2 people-group">Lab director</h2>
 <article class="person" id="bria-long">
   <img src="img/people/bria-long.jpg" alt="Bria Long" width="396" height="406" loading="lazy">
   <div>
     <h3 class="person-name">Bria Long</h3>
+    <p class="person-role team-role">Lab Director</p>
     <p>Bria is thrilled to be an Assistant Professor at UC San Diego! She is broadly interested in how we learn to perceive our visual world so effortlessly.</p>
 <p>Bria completed her postdoctoral fellowship at Stanford University in the <a href="https://langcog.stanford.edu/" target="_blank" rel="noopener">Language &amp; Cognition Lab</a>, her Ph.D. in the <a href="https://visionlab.harvard.edu/" target="_blank" rel="noopener">Harvard Vision Lab</a> and the <a href="https://www.harvardlds.org/" target="_blank" rel="noopener">Laboratory for Developmental Studies</a>, and spent two years in the <a href="https://www.psl.eu/en/education/cognitive-science-cogmaster" target="_blank" rel="noopener">Cogmaster</a> program at École Normale Supérieure in Paris working with Sid Kouider and Emmanuel Dupoux at <a href="https://lscp.dec.ens.fr/en" target="_blank" rel="noopener">LSCP</a>. As an undergraduate, she worked with Caitlin Fausey and Lera Boroditsky at Stanford University.</p>
 <p>Bria is the first academic in her family, and she is a mom of two young kids. She is committed to making science more open (transparent, reproducible, and inclusive) and to using her privilege to increase opportunities in science for people from marginalized backgrounds. She has shared her own path into science in <a href="https://2026.ccneuro.org/growing-up-in-science/" target="_blank" rel="noopener">Growing Up in Science</a> sessions at CCN 2026 and at UC San Diego (2024).</p>
@@ -109,7 +112,6 @@
   </div>
 </article>
 <h2 class="h2 people-group">Undergraduate researchers and master’s students</h2>
-<button class="bios-toggle" type="button" aria-expanded="false">Show bios</button>
 <div class="person-grid">
 <article class="person person-card" id="rochelle-boegeman">
   <img src="img/people/rochelle-boegeman.jpg" alt="Rochelle Boegeman" width="396" height="406" loading="lazy">
@@ -189,6 +191,7 @@
   <p class="person-role">2nd year undergraduate</p>
   <div class="person-bio"><p>Anusha is a 2nd year undergraduate student at UC San Diego majoring in Cognitive Science with a specialization in Machine Learning and Neural Computation and a minor in Data Science. She is interested in how children acquire word meanings and conceptual knowledge, and how computational approaches can capture the way early linguistic input shapes semantic representations. Through her work in the lab, she hopes to strengthen her skills in building data processing pipelines, applying natural language processing techniques, and using statistical modeling to draw insights from large-scale developmental datasets. Outside of the lab, she enjoys growing her own houseplants, cafe-hopping, and crocheting.</p></div>
 </article>
+</div>
 </div>
 <p class="all-news join-cta"><a href="join-the-lab.html">Want to join the lab?</a></p>
 <h2 class="h2 people-group" id="collaborators">Collaborators</h2>
@@ -280,11 +283,11 @@
 <footer class="site-footer">
   <div class="wrap"><span>Visual Learning Lab, Department of Psychology, UC San Diego, 9500 Gilman Dr., La Jolla, CA 92093</span><span class="foot-funding">Funding: <a href="research.html#funding">National Institutes of Health (R00)</a>, <a href="research.html#funding">Huo Family Foundation</a></span><span class="foot-links"><a href="mailto:vllcoordinator@ucsd.edu">vllcoordinator@ucsd.edu</a><span class="sep" aria-hidden="true"></span><a href="https://www.brialong.com" target="_blank" rel="noopener">Bria Long</a><span class="sep" aria-hidden="true"></span><a href="https://github.com/vislearnlab" target="_blank" rel="noopener">GitHub</a></span></div>
 </footer>
-<script src="header-wave.js?v=202612012148" defer></script>
-<script src="site.js?v=202612012148" defer></script>
+<script src="header-wave.js?v=202612012154" defer></script>
+<script src="site.js?v=202612012154" defer></script>
 <script>
 (function () {
-  var b = document.querySelector('.bios-toggle'), g = document.querySelector('.person-grid'); if (!b || !g) return;
+  var b = document.querySelector('.bios-toggle'), g = document.querySelector('.lab-members'); if (!b || !g) return;
   b.addEventListener('click', function () {
     var open = !g.classList.contains('show-bios');
     g.classList.toggle('show-bios', open);
