@@ -758,3 +758,17 @@ span.tag::after { content: "]"; }
   .participate-banner img { width: 100%; aspect-ratio: 16 / 9; -webkit-mask-image: none; mask-image: none; }
   .participate-banner .pb-text { width: auto; }
 }
+/* participate banner inside the intro column, under the welcome paragraphs */
+.join-inline { margin: 26px 0 22px; }
+.join-inline .participate-banner img { width: 62%; }
+.join-inline .pb-text { width: 46%; padding: 0 8px 0 22px; gap: 8px; }
+.join-inline .pb-title { font-size: 22px; }
+.join-inline .pb-sub { font-size: 14.5px; }
+.join-inline .pb-go { font-size: 14px; padding: 6px 14px; margin-top: 2px; }
+@media (max-width: 760px) {
+  .join-inline .participate-banner img { width: 100%; }
+  .join-inline .pb-text { width: auto; padding: 14px 18px 18px; }
+}
+.join-inline .pb-sub { display: none; }
+.join-inline .pb-title { font-size: 24px; }
+@media (max-width: 760px) { .join-inline .pb-sub { display: block; } }
