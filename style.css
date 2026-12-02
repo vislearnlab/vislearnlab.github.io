@@ -740,3 +740,9 @@ span.tag::after { content: "]"; }
   .pb-title { font-size: 23px; }
   .pb-sub { font-size: 14.5px; }
 }
+/* phones: study cards stack the photo above the text */
+@media (max-width: 560px) {
+  .study:has(> img) { grid-template-columns: 1fr; gap: 12px; }
+  .study > img { width: 100%; height: 200px; object-fit: cover; object-position: 50% 40%; }
+}
+@media (max-width: 560px) { .study .join-links a { white-space: nowrap; } }
