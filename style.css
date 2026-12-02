@@ -876,3 +876,7 @@ a.zoom { display: block; cursor: zoom-in; }
 .person-card > .person-photo, .lab-members:not(.show-bios) > .person > .person-photo { margin: 0 auto 10px; }
 .show-bios .person-card > .person-photo { grid-row: 1 / span 3; margin: 0; }
 @media (max-width: 560px) { .show-bios .person-card > .person-photo { margin: 0 auto 10px; } }
+/* people: lab group photo above the team grid */
+.team-photo { max-width: 800px; margin: 8px 0 26px; }
+.team-photo img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.team-photo figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
