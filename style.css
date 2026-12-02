@@ -710,3 +710,10 @@ span.tag::after { content: "]"; }
 .res-card .res-title a:hover { color: var(--teal); }
 .resources-page .res-grid + .h2 { margin-top: 8px; }
 .news-when { color: var(--muted); white-space: nowrap; }
+/* Participate: FAQ for parents */
+.faq-index { margin: 0 0 22px; padding-left: 20px; columns: 2; column-gap: 32px; }
+.faq-index li { margin: 0 0 6px; break-inside: avoid; }
+.faq { max-width: 760px; }
+.faq .h3 { margin: 22px 0 6px; font-size: 17px; scroll-margin-top: 80px; }
+.faq p { margin: 0; }
+@media (max-width: 640px) { .faq-index { columns: 1; } }
