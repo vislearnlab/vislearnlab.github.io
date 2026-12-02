@@ -720,3 +720,4 @@ span.tag::after { content: "]"; }
 .faq-link { margin-top: 22px; }
 .faq-page .prose { max-width: 800px; }
 .faq-page .faq-index + .faq .h3:first-child { margin-top: 8px; }
+.res-card { border-top: 3px solid var(--marigold); }
