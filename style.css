@@ -709,3 +709,4 @@ span.tag::after { content: "]"; }
 .res-card .res-title a { color: inherit; text-decoration: none; }
 .res-card .res-title a:hover { color: var(--teal); }
 .resources-page .res-grid + .h2 { margin-top: 8px; }
+.news-when { color: var(--muted); white-space: nowrap; }
