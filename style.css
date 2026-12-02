@@ -695,3 +695,14 @@ span.tag::after { content: "]"; }
 /* small citation line under a research card paragraph */
 .team-cite { font-size: 13px; line-height: 1.45; color: var(--muted); }
 .team-desc + .team-desc:not(.team-cite) { margin-top: 10px; }
+/* Resources: datasets and tools at a glance */
+.res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 32px; }
+.res-card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px 12px; }
+.res-card .res-title { margin: 0 0 6px; font-size: 17px; font-weight: 700; color: var(--teal-dark); }
+.res-card p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.5; }
+.res-card .res-links { margin: 0; font-size: 14px; }
+.res-card .res-links .sep { display: inline-block; width: 14px; }
+@media (max-width: 860px) { .res-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .res-grid { grid-template-columns: 1fr; } }
+/* home: four path cards */
+@media (min-width: 861px) { .path-cards { grid-template-columns: repeat(4, 1fr); gap: 18px; } .path-card span { font-size: 16px; } }
