@@ -802,3 +802,32 @@ span.tag::after { content: "]"; }
   .join-inline .pb-title { font-size: 21px; }
   .join-inline .pb-go { white-space: nowrap; font-size: 13.5px; padding: 6px 12px; }
 }
+/* participate banner row under the intro: banner spans the text column, talks/news cards sit under Recent work */
+.join-inline { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: stretch; margin: 30px 0 4px; }
+.join-inline .participate-banner { min-width: 0; }
+@media (min-width: 761px) {
+  .join-inline .participate-banner img { width: 60%; aspect-ratio: 1270 / 630; object-position: 50% 50%; }
+  .join-inline .pb-text { width: 46%; padding: 0 8px 0 26px; }
+  .join-inline .pb-title { font-size: 25px; }
+  .join-inline .pb-sub { display: block; font-size: 14.5px; }
+  .join-inline .pb-go { font-size: 14px; padding: 7px 14px; }
+}
+.pb-side { display: flex; flex-direction: column; gap: 14px; }
+.side-card { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--marigold); border-radius: 6px; color: var(--teal-dark); font-size: 18px; font-weight: 700; text-decoration: none; }
+.side-card::after { content: "\2192"; color: #a8700e; font-weight: 400; transition: transform .15s; }
+.side-card:hover { text-decoration: none; border-color: var(--teal); border-top-color: var(--marigold); }
+.side-card:hover::after { transform: translateX(3px); }
+@media (max-width: 1060px) and (min-width: 761px) {
+  .join-inline { grid-template-columns: 1fr; gap: 14px; }
+  .pb-side { flex-direction: row; }
+}
+@media (max-width: 760px) {
+  .join-inline { display: block; margin-top: 8px; }
+  .pb-side { flex-direction: row; gap: 10px; margin-top: 14px; }
+  .side-card { padding: 10px 14px; font-size: 15.5px; }
+}
+/* wide screens: banner shares the row with the side links, so give it more height for the text (image is cropped, not stretched) */
+@media (min-width: 1061px) {
+  .join-inline .participate-banner img { aspect-ratio: 4 / 3; object-position: 58% 50%; }
+  .join-inline .pb-title { font-size: 24px; }
+}
