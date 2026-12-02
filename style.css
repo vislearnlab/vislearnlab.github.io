@@ -869,3 +869,10 @@ a.zoom { display: block; cursor: zoom-in; }
   .lab-members:not(.show-bios) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
   .lab-members:not(.show-bios) > .person img { width: 110px; height: 110px; }
 }
+/* photos link to each person's own website */
+.person-photo { display: block; width: fit-content; line-height: 0; border-radius: 50%; }
+.person-photo img { margin: 0; transition: opacity .15s; }
+.person-photo:hover img { opacity: .85; }
+.person-card > .person-photo, .lab-members:not(.show-bios) > .person > .person-photo { margin: 0 auto 10px; }
+.show-bios .person-card > .person-photo { grid-row: 1 / span 3; margin: 0; }
+@media (max-width: 560px) { .show-bios .person-card > .person-photo { margin: 0 auto 10px; } }
