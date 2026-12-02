@@ -37,3 +37,5 @@
   .vll-header:not(.is-compact) nav { flex: 1 1 auto; min-width: 0; }
   .vll-header:not(.is-compact) .nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 }
+/* current menu item: look bold without changing its width, so the menu is the same size on every page */
+.vll-header .nav a[aria-current="page"] { font-weight: 400; text-shadow: .45px 0 0 currentColor, -.45px 0 0 currentColor; }

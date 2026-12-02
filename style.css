@@ -690,3 +690,8 @@ a.nd:hover .nd-name { color: var(--teal-dark); text-decoration: underline; }
 span.tag { white-space: nowrap; color: var(--muted); }
 span.tag::before { content: "["; }
 span.tag::after { content: "]"; }
+/* current menu item: look bold without changing its width, so the menu is the same size on every page */
+.nav a[aria-current="page"] { font-weight: 400; text-shadow: .45px 0 0 currentColor, -.45px 0 0 currentColor; }
+/* small citation line under a research card paragraph */
+.team-cite { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.team-desc + .team-desc:not(.team-cite) { margin-top: 10px; }
