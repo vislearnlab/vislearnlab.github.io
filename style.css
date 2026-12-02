@@ -1,7 +1,7 @@
 /* brialong.com */
 
 :root {
-  --teal: #2389a6;
+  --teal: #207f99; /* was #2389a6; darkened slightly so link text meets WCAG AA contrast (4.6:1) */
   --teal-dark: #1b6a80;
   --ink: #2f2e2e;
   --muted: #6d6b6b;
@@ -515,10 +515,10 @@ body { background: #fff; }
 .pub a.who { text-decoration-color: var(--marigold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .pub a.who:hover { color: var(--teal-dark); text-decoration-color: var(--marigold); }
 .slider-dots button[aria-current="true"] { background: var(--marigold); }
-.h2.accent-head { color: #c98b1f; } /* marigold headings: Our current studies, Upcoming talks, Recent news */
+.h2.accent-head { color: #c2861e; } /* marigold headings: Our current studies, Upcoming talks, Recent news */
 .studies-head + .join-ways { margin-top: 12px; }
 /* section jump links (Research, Join) in marigold */
-.jump a { color: #c98b1f; text-decoration-color: rgba(201, 139, 31, .45); }
+.jump a { color: #c2861e; text-decoration-color: rgba(194, 134, 30, .45); }
 .jump a:hover { color: #a8700e; text-decoration-color: currentColor; }
 
 /* eight menu items, one row: slightly smaller text and gaps on wide screens */
@@ -831,3 +831,10 @@ span.tag::after { content: "]"; }
   .join-inline .participate-banner img { aspect-ratio: 4 / 3; object-position: 58% 50%; }
   .join-inline .pb-title { font-size: 24px; }
 }
+/* link from the home news list to the full news page */
+.all-news { margin: 4px 0 0; font-weight: 700; }
+.all-news a::after { content: " \2192"; color: #a8700e; font-weight: 400; }
+/* not-found page */
+.notfound-links { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 0; margin: 18px 0 0; list-style: none; font-weight: 700; }
+.join-cta { margin: 26px 0 8px; font-size: 18px; }
+.prose .notfound-links { padding-left: 0; }
