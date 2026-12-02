@@ -880,3 +880,5 @@ a.zoom { display: block; cursor: zoom-in; }
 .team-photo { max-width: 800px; margin: 8px 0 26px; }
 .team-photo img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .team-photo figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+/* people: full bios are the default; the button switches to the grid and back */
+.bios-toggle::after, .bios-toggle[aria-expanded="true"]::after { content: none; }
