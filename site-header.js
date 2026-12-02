@@ -6,7 +6,7 @@
 (function () {
   var me = document.currentScript;
   var BASE = me && me.src ? me.src.replace(/site-header\.js.*$/, '') : 'https://www.vislearnlab.org/';
-  var V = '202612012116';
+  var V = '202612012132';
   var current = (me && me.getAttribute('data-current')) || '';
   var items = [
     ['home', 'Home', ''],
