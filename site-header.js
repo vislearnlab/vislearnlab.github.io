@@ -6,7 +6,7 @@
 (function () {
   var me = document.currentScript;
   var BASE = me && me.src ? me.src.replace(/site-header\.js.*$/, '') : 'https://www.vislearnlab.org/';
-  var V = '202612011736';
+  var V = '202612011739';
   var current = (me && me.getAttribute('data-current')) || '';
   var items = [
     ['home', 'Home', ''],
@@ -16,7 +16,7 @@
     ['research', 'Research', 'research.html'],
     ['publications', 'Publications', 'publications.html'],
     ['resources', 'Resources', 'resources.html'],
-    ['participate', 'Participate', 'participate.html']
+    ['participate', 'For parents', 'participate.html']
   ];
 
   function link(href) {
